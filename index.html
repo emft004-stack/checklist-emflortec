@@ -103,7 +103,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
 </head>
 <body>
 <div class="wrap">
-<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular <span class="versao" id="versaoApp">v1.4</span></h1></header>
+<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular <span class="versao" id="versaoApp">v1.5</span></h1></header>
 <div class="printtitle"><strong>EMFLORTEC ENGENHARIA</strong><br>CHECKLIST VEICULAR</div>
 
 <div class="card">
@@ -151,7 +151,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
   <button type="button" class="btn drive" id="btnDrive">Compartilhar checklist pelo WhatsApp</button>
   <button type="button" class="btn sec" id="btnNovo">Novo Checklist</button>
 </div>
-<p class="hint noprint" style="margin-top:8px">Escolha o WhatsApp e o destinatário no menu do celular. Em alguns aparelhos, toque novamente no botão depois que o PDF estiver pronto. O PDF e as fotos também são enviados ao Drive e o CSV é enviado à pasta de dados. Sem internet, os arquivos ficam na fila deste aparelho: mantenha ou reabra o aplicativo quando a conexão voltar. Use “Novo Checklist” somente quando quiser limpar os dados.</p>
+<p class="hint noprint" style="margin-top:8px">Escolha o WhatsApp e o destinatário no menu do celular. Em alguns aparelhos, toque novamente no botão depois que o PDF estiver pronto. Após concluir o compartilhamento, um novo checklist será aberto. O PDF, as fotos e o CSV continuam sendo enviados ao Google Drive em segundo plano. Sem internet, os arquivos ficam na fila deste aparelho: mantenha ou reabra o aplicativo quando a conexão voltar.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -448,6 +448,7 @@ function prepararParaPDF(){
     return t;
   }
   stage.appendChild(elemento("h1","EMFLORTEC ENGENHARIA | CHECKLIST VEICULAR","font-size:18px;text-align:center;margin:0 0 10px;color:#1f6b4a;"));
+  stage.appendChild(elemento("p","Versão do aplicativo: "+$("versaoApp").textContent.trim(),"font-size:10px;text-align:center;margin:-6px 0 10px;color:#555;"));
   var dados=tabela(["Identificação","Dados","Identificação","Dados","Identificação","Dados"]);
   [
     ["Placa / TAG",$("tag").value.trim()||"-","Data",$("dataret").value||"-","Data da assinatura",$("dataass").value||"-"],
@@ -597,7 +598,9 @@ function compartilharPDFPronto(automatico){
     return;
   }
   try{
-    Promise.resolve(navigator.share({files:[arquivo],title:envio.titulo,text:envio.titulo})).catch(falhaCompartilhamento);
+    Promise.resolve(navigator.share({files:[arquivo],title:envio.titulo,text:envio.titulo})).then(function(){
+      if(versao===versaoDadosChecklist) iniciarNovoChecklist();
+    }).catch(falhaCompartilhamento);
   }catch(err){falhaCompartilhamento(err);}
 }
 function blobParaBase64(blob){
@@ -795,8 +798,7 @@ $("btnDrive").onclick=function(){
     mostrarMsg("Não foi possível guardar o checklist para envio: "+((err&&err.message)||"erro desconhecido")+". Confira o espaço disponível e tente novamente.");
   }).finally(function(){btn.disabled=false;$("btnNovo").disabled=false;btn.textContent="Compartilhar checklist pelo WhatsApp";});
 };
-$('btnNovo').onclick=function(){
-  if(!confirm("Deseja iniciar um NOVO CHECKLIST? Os dados, fotos, marcações e assinatura atuais serão apagados. Os checklists já colocados na fila de envio serão mantidos.")) return;
+function iniciarNovoChecklist(){
   registrarAlteracaoChecklist();
   limparRespostasSalvas();
   clearTimeout(timerSalvar);
@@ -812,6 +814,10 @@ $('btnNovo').onclick=function(){
   $('dataass').value=h;
   window.scrollTo({top:0,behavior:'smooth'});
   idbDel().catch(function(){});
+}
+$('btnNovo').onclick=function(){
+  if(!confirm("Deseja iniciar um NOVO CHECKLIST? Os dados, fotos, marcações e assinatura atuais serão apagados. Os checklists já colocados na fila de envio serão mantidos.")) return;
+  iniciarNovoChecklist();
 };
 
 
