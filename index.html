@@ -938,7 +938,14 @@ resumoFila().then(processarFila);
 
 /* PWA: funcionamento offline e instalação na tela inicial */
 if("serviceWorker" in navigator){
-  window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(e){console.warn("SW não registrado",e)})});
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(registro){
+      registro.update().catch(function(e){console.warn("Não foi possível verificar atualização do app",e)});
+      document.addEventListener("visibilitychange",function(){
+        if(document.visibilityState==="visible")registro.update().catch(function(e){console.warn("Não foi possível verificar atualização do app",e)});
+      });
+    }).catch(function(e){console.warn("SW não registrado",e)});
+  });
 }
 </script>
 </body>

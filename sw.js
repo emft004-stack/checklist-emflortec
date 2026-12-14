@@ -1,4 +1,4 @@
-const VERSAO = "checklist-emflortec-v11";
+const VERSAO = "checklist-emflortec-v12";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
@@ -28,6 +28,18 @@ self.addEventListener("activate", (e) => {
 
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (e.request.mode === "navigate") {
+    e.respondWith(
+      fetch(e.request, { cache: "no-cache" }).then((resposta) => {
+        if (resposta && (resposta.ok || resposta.type === "opaque")) {
+          const copia = resposta.clone();
+          caches.open(VERSAO).then((c) => c.put(e.request, copia));
+        }
+        return resposta;
+      }).catch(() => caches.match(e.request).then((emCache) => emCache || caches.match("./index.html")))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((emCache) => {
       const rede = fetch(e.request).then((resp) => {
