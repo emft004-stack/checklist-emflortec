@@ -103,7 +103,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
 </head>
 <body>
 <div class="wrap">
-<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular <span class="versao" id="versaoApp">v1.5</span></h1></header>
+<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular <span class="versao" id="versaoApp">v1.6</span></h1></header>
 <div class="printtitle"><strong>EMFLORTEC ENGENHARIA</strong><br>CHECKLIST VEICULAR</div>
 
 <div class="card">
@@ -111,7 +111,6 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
   <label class="f">Placa / TAG *<input type="text" id="tag" maxlength="8" style="text-transform:uppercase"></label>
   <label class="f">Quilometragem (km)<input type="number" id="km" inputmode="numeric"></label>
   <label class="f">Motorista / Condutor<input type="text" id="motorista"></label>
-  <label class="f">CPF do motorista *<input type="text" id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"></label>
   <label class="f">Data<input type="date" id="dataret"></label>
  </div>
 </div>
@@ -124,7 +123,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
  <div class="aviso-obrig" id="avisoFotosVeiculo">⚠️ As 4 fotos do veículo são obrigatórias (dianteira, traseira, lateral esquerda e lateral direita).</div>
 </div>
 
-<p class="hint"><b>Como preencher:</b> marque uma opção por item. <b>OK</b> = boas condições · <b>NC</b> = problema encontrado (aparece o campo para descrição e foto opcional) · <b>N/A</b> = não se aplica. <br><b style="color:var(--nc)">Atenção:</b> tire as <b>4 fotos obrigatórias do veículo</b> (dianteira, traseira, lateral esquerda e lateral direita) no início. Informe também o <b>CPF do motorista</b>.</p>
+<p class="hint"><b>Como preencher:</b> marque uma opção por item. <b>OK</b> = boas condições · <b>NC</b> = problema encontrado (aparece o campo para descrição e foto opcional) · <b>N/A</b> = não se aplica. <br><b style="color:var(--nc)">Atenção:</b> tire as <b>4 fotos obrigatórias do veículo</b> (dianteira, traseira, lateral esquerda e lateral direita) no início.</p>
 
 <div id="lista"></div>
 
@@ -363,17 +362,6 @@ var hoje=new Date();hoje=new Date(hoje.getTime()-hoje.getTimezoneOffset()*60000)
 $("dataret").value=hoje;
 $("dataass").value=hoje;
 
-/* máscara CPF */
-$("cpf").addEventListener("input",function(){
- var v=this.value.replace(/\D/g,"").slice(0,11);
- var out="";
- if(v.length>0)out=v.slice(0,3);
- if(v.length>3)out+="."+v.slice(3,6);
- if(v.length>6)out+="."+v.slice(6,9);
- if(v.length>9)out+="-"+v.slice(9,11);
- this.value=out;
-});
-
 /* assinatura */
 var cv=$("sig"),cx=cv.getContext("2d"),desenhando=false,assinou=false;
 function ajusta(){
@@ -407,7 +395,6 @@ function validar(){
  var extra=[];
  if(!$("tag").value.trim())extra.push("placa");
  if(!$("motorista").value.trim())extra.push("nome do motorista");
- if(!$("cpf").value.trim())extra.push("CPF do motorista");
  if(!assinou)extra.push("assinatura");
 
  var m=$("msg");
@@ -447,12 +434,11 @@ function prepararParaPDF(){
     thead.appendChild(tr);t.appendChild(thead);t.appendChild(elemento("tbody"));
     return t;
   }
-  stage.appendChild(elemento("h1","EMFLORTEC ENGENHARIA | CHECKLIST VEICULAR","font-size:18px;text-align:center;margin:0 0 10px;color:#1f6b4a;"));
-  stage.appendChild(elemento("p","Versão do aplicativo: "+$("versaoApp").textContent.trim(),"font-size:10px;text-align:center;margin:-6px 0 10px;color:#555;"));
+  stage.appendChild(elemento("h1","EMFLORTEC ENGENHARIA | CHECKLIST VEICULAR | "+$("versaoApp").textContent.trim(),"font-size:18px;text-align:center;margin:0 0 10px;color:#1f6b4a;"));
   var dados=tabela(["Identificação","Dados","Identificação","Dados","Identificação","Dados"]);
   [
     ["Placa / TAG",$("tag").value.trim()||"-","Data",$("dataret").value||"-","Data da assinatura",$("dataass").value||"-"],
-    ["Motorista",$("motorista").value.trim()||"-","CPF",$("cpf").value.trim()||"-","Quilometragem",$("km").value||"-"]
+    ["Motorista",$("motorista").value.trim()||"-","Quilometragem",$("km").value||"-","",""]
   ].forEach(function(valores){
     var tr=elemento("tr");
     valores.forEach(function(valor,i){
@@ -612,14 +598,14 @@ function blobParaBase64(blob){
   });
 }
 function gerarCSV(id,pasta){
-  var colunas=["ID checklist","Data","Data da assinatura","Placa / TAG","Quilometragem","Motorista","CPF","Assinado","Observações gerais","Tem fotos","Quantidade de fotos","Fotos do veículo","Pasta do checklist","Seção","Número do item","Item","Resultado","Observação do item","Tem foto do item","Quantidade de fotos do item"];
+  var colunas=["ID checklist","Data","Data da assinatura","Placa / TAG","Quilometragem","Motorista","Assinado","Observações gerais","Tem fotos","Quantidade de fotos","Fotos do veículo","Pasta do checklist","Seção","Número do item","Item","Resultado","Observação do item","Tem foto do item","Quantidade de fotos do item"];
   var fotosVeiculoLista=SLOTS_VEICULO.filter(function(slot){return !!fotosVeiculo[slot.key];}).map(function(slot){return slot.label;});
   var totalFotos=fotosVeiculoLista.length;
   for(var i=1;i<=n;i++)totalFotos+=(fotos[i]||[]).length;
   var data=$('dataret').value,assinatura=$('dataass').value;
   if(data)data=data.split('-').reverse().join('/');
   if(assinatura)assinatura=assinatura.split('-').reverse().join('/');
-  var comuns=[id,data,assinatura,$('tag').value.trim(),$('km').value,$('motorista').value.trim(),$('cpf').value.trim(),assinou?"Sim":"Não",$('obs').value.trim(),totalFotos?"Sim":"Não",totalFotos,fotosVeiculoLista.join(", "),pasta];
+  var comuns=[id,data,assinatura,$('tag').value.trim(),$('km').value,$('motorista').value.trim(),assinou?"Sim":"Não",$('obs').value.trim(),totalFotos?"Sim":"Não",totalFotos,fotosVeiculoLista.join(", "),pasta];
   var linhas=[colunas],numero=0;
   SEC.forEach(function(sec){
     sec[1].forEach(function(descricao){
@@ -824,7 +810,7 @@ $('btnNovo').onclick=function(){
 /* ============ SALVAMENTO AUTOMÁTICO COMPLETO (IndexedDB) ============
    Guarda campos, marcações, descrições, fotos, assinatura e data.
    Só é apagado quando o botão "Novo Checklist" é confirmado. */
-var CAMPOS=["tag","dataret","km","motorista","cpf","obs","dataass"];
+var CAMPOS=["tag","dataret","km","motorista","obs","dataass"];
 var restaurado=false,timerSalvar=null;
 function abrirDB(){return new Promise(function(res,rej){
   if(!window.indexedDB){rej(new Error("IndexedDB indisponível"));return}
