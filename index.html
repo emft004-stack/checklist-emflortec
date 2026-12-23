@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Checklist Veicular Anglo</title>
-<meta name="app-version" content="01.17">
+<title>Checklist Veicular</title>
 <meta name="theme-color" content="#1f6b4a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Checklist Anglo">
+<meta name="apple-mobile-web-app-title" content="Checklist Emflortec">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 <style>
@@ -22,13 +21,13 @@ body{background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,
 .wrap{max-width:760px;margin:0 auto}
 header{background:var(--ac);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px}
 header small{opacity:.85;letter-spacing:.04em}
-header h1{font-size:1.15rem;margin:2px 0 0}
-header h1 .versao-app{font-size:.75em;opacity:.85;font-weight:500;white-space:nowrap}
+header h1{font-size:1.15rem;margin:2px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+header .versao{font-size:.75rem;font-weight:600;opacity:.85}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
 label.f{display:block;font-size:.8rem;color:var(--mut);font-weight:600}
-input[type=text],input[type=date],input[type=number],select,textarea{width:100%;margin-top:3px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit}
+input[type=text],input[type=date],input[type=number],textarea{width:100%;margin-top:3px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--inp);color:var(--tx);font:inherit}
 textarea{min-height:70px;resize:vertical}
 .hint{font-size:.85rem;color:var(--mut);margin:0}
 h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;letter-spacing:.03em}
@@ -51,14 +50,13 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
 .item-fotos{margin-top:8px}
 .btn{display:inline-block;padding:10px 14px;border-radius:8px;border:1px solid var(--ac);background:transparent;color:var(--ac);font:inherit;font-weight:600;cursor:pointer}
 .btn.pri{background:var(--ac);color:#fff;-webkit-print-color-adjust:exact}
-.btn.share{background:#25D366;border-color:#25D366;color:#fff}
+.btn.drive{background:#25a85a;border-color:#25a85a;color:#fff}
 .btn.sec{background:var(--na);border-color:var(--na);color:#fff}
 .btn:disabled{opacity:.6;cursor:not-allowed}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .thumb{position:relative;width:96px;height:96px}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--bd)}
 .thumb button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:var(--nc);color:#fff;font-size:16px;line-height:1;cursor:pointer}
-#btnFotoPainel{width:100%;margin-top:3px}
 .aviso-obrig{display:none;margin-top:8px;padding:8px;border-radius:6px;background:color-mix(in srgb,var(--nc) 15%,transparent);color:var(--nc);font-weight:600;font-size:.8rem}
 .aviso-obrig.show{display:block}
 .contador-fotos{font-size:.8rem;color:var(--mut);margin-top:6px;font-weight:600}
@@ -68,10 +66,10 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
 #sig{display:block;width:100%;height:180px;touch-action:none;cursor:crosshair}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 .actions .btn{flex:1;min-width:150px;text-align:center}
-#msg,#erroDrive{display:none;margin-top:12px;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--nc) 15%,transparent);color:var(--nc);font-weight:600}
+#msg{display:none;margin-top:12px;padding:10px;border-radius:8px;background:color-mix(in srgb,var(--nc) 15%,transparent);color:var(--nc);font-weight:600}
 .legal{font-size:.8rem;color:var(--mut)}
 
-/* Fotos do veículo */
+/* Fotos obrigatórias do veículo */
 .fotos-veiculo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 @media (max-width:520px){.fotos-veiculo-grid{grid-template-columns:1fr 1fr}}
 .foto-slot{border:2px dashed var(--bd);border-radius:10px;padding:10px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
@@ -87,7 +85,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
  html,body{background:#fff!important;color:#000!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{font-size:10pt}
  .wrap{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
- header,.btn,.actions,#msg,#erroDrive,.add,.thumb button,.hint.noprint,.badge-obrig,.aviso-obrig,.contador-fotos{display:none!important}
+ header,.btn,.actions,#msg,#filaStatus,.add,.thumb button,.hint.noprint,.badge-obrig,.aviso-obrig,.contador-fotos{display:none!important}
  .printtitle{display:block!important;color:#000!important;background:#fff!important}
  .card,.item,.foto-slot,.sigbox{background:#fff!important;color:#000!important;box-shadow:none!important}
  .card{break-inside:auto;page-break-inside:auto}
@@ -96,6 +94,7 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
  .item:not(.isnc) .prob{display:none}
  input[type=text],input[type=date],input[type=number],textarea{background:#fff!important;color:#000!important;border:0;border-bottom:1px solid #999;border-radius:0;padding:2px 0}
  .sigbox{border:1px solid #000}
+
  .foto-slot{border-color:#999}
 }
 .printtitle{display:none;text-align:center;margin-bottom:8px}
@@ -104,50 +103,33 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
 </head>
 <body>
 <div class="wrap">
-<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular Anglo <span class="versao-app" id="versaoApp"></span></h1></header>
-<div class="printtitle"><strong>EMFLORTEC ENGENHARIA</strong><br>CHECKLIST VEICULAR ANGLO</div>
+<header><small>EMFLORTEC ENGENHARIA</small><h1>Checklist Veicular <span class="versao" id="versaoApp">v1.6</span></h1></header>
+<div class="printtitle"><strong>EMFLORTEC ENGENHARIA</strong><br>CHECKLIST VEICULAR</div>
 
 <div class="card">
  <div class="grid">
-  <label class="f">Tipo de veículo
-   <select id="tipoVeiculo">
-    <option value="CAMINHONETE">CAMINHONETE</option>
-    <option value="BASCULA">BASCULA</option>
-    <option value="RETROESCAVADEIRA">RETROESCAVADEIRA</option>
-    <option value="COMBOIO">COMBOIO</option>
-    <option value="ESCAVADEIRA HIDRÁULICA">ESCAVADEIRA HIDRÁULICA</option>
-    <option value="CAMINHÃO CARROCERIA">CAMINHÃO CARROCERIA</option>
-    <option value="MICRO-ÔNIBUS">MICRO-ÔNIBUS</option>
-    <option value="CAVALO MECÂNICO">CAVALO MECÂNICO</option>
-   </select>
-  </label>
-  <label class="f">TAG / Identificação do veículo<input type="text" id="tag"></label>
-  <label class="f"><span id="rotuloMedicao">Quilometragem</span><input type="number" id="km" inputmode="numeric"></label>
-  <div>
-   <label class="f" for="fotoPainelInput">Foto do painel do veículo</label>
-   <button type="button" class="btn" id="btnFotoPainel">📷 Adicionar foto do painel</button>
-   <input type="file" accept="image/*" capture="environment" hidden id="fotoPainelInput">
-   <div class="thumbs" id="fotoPainelPreview"></div>
-  </div>
+  <label class="f">Placa / TAG *<input type="text" id="tag" maxlength="8" style="text-transform:uppercase"></label>
+  <label class="f">Quilometragem (km)<input type="number" id="km" inputmode="numeric"></label>
   <label class="f">Motorista / Condutor<input type="text" id="motorista"></label>
+  <label class="f">Data<input type="date" id="dataret"></label>
  </div>
 </div>
 
-<!-- FOTOS DO VEÍCULO -->
+<!-- FOTOS OBRIGATÓRIAS DO VEÍCULO -->
 <div class="card" id="cardFotosVeiculo">
- <h2 style="margin-top:0">📸 Fotos do veículo</h2>
- <p class="hint" style="margin-bottom:0">Adicione fotos dianteira, traseira e das laterais se desejar. Cada foto sai com data, hora e localização GPS (permita o acesso à localização quando o navegador pedir).</p>
+ <h2 style="margin-top:0">📸 Fotos obrigatórias do veículo (4 lados)</h2>
+ <p class="hint" style="margin-bottom:0">Tire as 4 fotos do veículo. Toque em cada campo para adicionar a foto correspondente. Cada foto sai com data, hora e localização GPS (permita o acesso à localização quando o navegador pedir).</p>
  <div class="fotos-veiculo-grid" id="fotosVeiculoGrid"></div>
- <div class="aviso-obrig" id="avisoFotosVeiculo">⚠️ Adicione as 4 fotos do veículo (dianteira, traseira, lateral esquerda e lateral direita).</div>
+ <div class="aviso-obrig" id="avisoFotosVeiculo">⚠️ As 4 fotos do veículo são obrigatórias (dianteira, traseira, lateral esquerda e lateral direita).</div>
 </div>
 
-<p class="hint"><b>Como preencher:</b> <b>OK</b> = boas condições · <b>NC</b> = problema encontrado (aparece o campo para descrição e foto opcional) · <b>N/A</b> = não se aplica. Durante os testes, os itens podem ficar sem resposta.</p>
+<p class="hint"><b>Como preencher:</b> marque uma opção por item. <b>OK</b> = boas condições · <b>NC</b> = problema encontrado (aparece o campo para descrição e foto opcional) · <b>N/A</b> = não se aplica. <br><b style="color:var(--nc)">Atenção:</b> tire as <b>4 fotos obrigatórias do veículo</b> (dianteira, traseira, lateral esquerda e lateral direita) no início.</p>
 
 <div id="lista"></div>
 
 <div class="card">
  <label class="f">Observações gerais / danos identificados
-  <textarea id="obs" placeholder="Descreva danos, defeitos ou itens faltantes. Informe se a locadora foi comunicada e se foram feitas fotos."></textarea></label>
+  <textarea id="obs" placeholder="Descreva danos, defeitos ou itens faltantes. "></textarea></label>
 </div>
 
 <div class="card">
@@ -159,285 +141,76 @@ h2{font-size:.95rem;margin:18px 0 8px;color:var(--ac);text-transform:uppercase;l
  <label class="f" style="margin-top:12px;max-width:200px">Data<input type="date" id="dataass"></label>
 </div>
 
-<p class="legal">IMPORTANTE: este checklist é uma conferência inicial do veículo. Requisitos adicionais da locadora, do contrato ou do local de trabalho também devem ser atendidos.</p>
+<p class="legal">IMPORTANTE: este checklist é uma conferência inicial do veículo. Requisitos adicionais do local de trabalho também devem ser atendidos.</p>
 
 <div id="msg" role="alert"></div>
-<div id="erroDrive" role="alert"></div>
 <div id="filaStatus" class="noprint" role="status" aria-live="polite"></div>
 
 <div class="actions">
-  <button type="button" class="btn share" id="btnEnviar">📄 Compartilhar PDF pelo WhatsApp</button>
-  <button type="button" class="btn sec" id="btnNovo">🆕 Novo Checklist</button>
+  <button type="button" class="btn drive" id="btnDrive">Compartilhar checklist pelo WhatsApp</button>
+  <button type="button" class="btn sec" id="btnNovo">Novo Checklist</button>
 </div>
-<p class="hint noprint" style="margin-top:8px">Escolha o WhatsApp e o destinatário no menu de compartilhamento. Em alguns aparelhos, pode ser necessário tocar novamente após gerar o PDF. Use “Novo Checklist” somente quando quiser limpar os dados.</p>
-<p class="hint noprint" style="margin-top:8px">O PDF, as fotos e um CSV com os dados do checklist são colocados na fila de envio ao Google Drive. O CSV não contém imagens. Se estiver offline, mantenha ou abra o aplicativo quando houver internet para enviar.</p>
+<p class="hint noprint" style="margin-top:8px">Escolha o WhatsApp e o destinatário no menu do celular. Em alguns aparelhos, toque novamente no botão depois que o PDF estiver pronto. Após concluir o compartilhamento, um novo checklist será aberto. O PDF, as fotos e o CSV continuam sendo enviados ao Google Drive em segundo plano. Sem internet, os arquivos ficam na fila deste aparelho: mantenha ou reabra o aplicativo quando a conexão voltar.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
-var GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxoPQxS698d9PeXvawiJCKZbr3SQDlYpNjoh2-ig_nkzcaGjXwt8U4tWFlmHRmscLoa/exec";
-
-var VERSAO_APP=document.querySelector('meta[name="app-version"]').content;
-document.title="Checklist Veicular Anglo v"+VERSAO_APP;
-document.getElementById("versaoApp").textContent="v"+VERSAO_APP;
-function usaHorimetro(){return tipoVeiculo==="RETROESCAVADEIRA"||tipoVeiculo==="ESCAVADEIRA HIDRÁULICA"}
-function rotuloMedicao(){return usaHorimetro()?"Horímetro":"Quilometragem"}
-function atualizarRotuloMedicao(){$("rotuloMedicao").textContent=rotuloMedicao()}
-
-// R=Retroescavadeira, C=Caminhonete, B=Báscula, M=Comboio, H=Escavadeira Hidráulica, T=Caminhão Carroceria, O=Micro-ônibus, V=Cavalo mecânico.
-var TIPOS_VEICULO={R:"RETROESCAVADEIRA",C:"CAMINHONETE",B:"BASCULA",M:"COMBOIO",H:"ESCAVADEIRA HIDRÁULICA",T:"CAMINHÃO CARROCERIA",O:"MICRO-ÔNIBUS",V:"CAVALO MECÂNICO"};
-var ITENS_CHECKLIST=[
- ["1. Documentação e requisitos","Carteira de risco crítico específica para atividade","RCBMH"],
- ["1. Documentação e requisitos","Certificado de Registro, licenciamento, DPVAT ano/prazo vigente","CBM"],
- ["1. Documentação e requisitos","Apólice de Seguro","RCBM"],
- ["1. Documentação e requisitos","Disponibilidade do manual do fabricante em língua pátria com identificação da TAG","RCBM"],
- ["1. Documentação e requisitos","Possui FISPQ?","M"],
- ["1. Documentação e requisitos","Possui certificação do INMETRO?","M"],
- ["1. Documentação e requisitos","Possui laudo de estanqueidade?","M"],
- ["1. Documentação e requisitos","Segurança e ART","M"],
- ["2. Verificação mecânica","Motor de arranque / bateria.","RCBM"],
- ["2. Verificação mecânica","Vazamento de combustível / óleo hidráulico","RCBM"],
- ["3. Parte elétrica e sinalização","Funcionamento da buzina","RCBM"],
- ["3. Parte elétrica e sinalização","Cinto de segurança (tipo 03 pontos para cabine)","M"],
- ["3. Parte elétrica e sinalização","Extintor de princípio contra incêndio (proporcional ao EMS)","M"],
- ["3. Parte elétrica e sinalização","Funcionamento do ar-condicionado","RM"],
- ["3. Parte elétrica e sinalização","Possui haste de aterramento?","M"],
- ["3. Parte elétrica e sinalização","Luz de ré e alarme sonoro","RCBM"],
- ["3. Parte elétrica e sinalização","Espelhos retrovisores","M"],
- ["3. Parte elétrica e sinalização","Funcionamento do farol e farolete","M"],
- ["3. Parte elétrica e sinalização","Funcionamento do tacógrafo","M"],
- ["3. Parte elétrica e sinalização","Sistema anticolisão (ex.: sensor de aproximação, câmera de ré)","CBMR"],
- ["3. Parte elétrica e sinalização","Farol (isento de danos)","RCBM"],
- ["3. Parte elétrica e sinalização","Lanternas traseiras - farol / freio (isentas de danos)","RCBM"],
- ["3. Parte elétrica e sinalização","Setas dianteira e traseira (isentas de danos)","RCB"],
- ["3. Parte elétrica e sinalização","Condição do para-brisa, limpador de para-brisa e esguicho","RCBM"],
- ["3. Parte elétrica e sinalização","Funcionamento da luz de placa","CBM"],
- ["3. Parte elétrica e sinalização","Transformação dos faróis (alto e baixo)","CBM"],
- ["3. Parte elétrica e sinalização","Funcionamento do pisca-alerta","RCBM"],
- ["3. Parte elétrica e sinalização","Luzes indicativas do painel","RCB"],
- ["3. Parte elétrica e sinalização","Marcador de consumo de combustível funcionando","RC"],
- ["4. Condições do veículo / equipamento","Abertura das janelas","RCBM"],
- ["4. Condições do veículo / equipamento","Assento com encosto e apoio de cabeça para todos os passageiros","M"],
- ["4. Condições do veículo / equipamento","Ar-condicionado (quente e frio)","CB"],
- ["4. Condições do veículo / equipamento","Bancos (regulagem, fixos e em boas condições)","RCBM"],
- ["4. Condições do veículo / equipamento","Condições dos pneus (desgaste do pneu / fissuras)","RCBM"],
- ["4. Condições do veículo / equipamento","Espelhos retrovisores (interno e externo)","RCB"],
- ["4. Condições do veículo / equipamento","Estado de conservação e apresentação visual do equipamento (estrutura e/ou lataria)","RCB"],
- ["4. Condições do veículo / equipamento","Condição do estepe","BM"],
- ["4. Condições do veículo / equipamento","03 unidades de triângulo, cone e/ou marcadores luminosos","RCBM"],
- ["4. Condições do veículo / equipamento","Kit de primeiros socorros (conforme categoria)","RCBM"],
- ["4. Condições do veículo / equipamento","Bandeirola para acesso à mina (conforme categoria)","RCBM"],
- ["4. Condições do veículo / equipamento","Condição do para-choque (dianteiro e traseiro)","CBM"],
- ["4. Condições do veículo / equipamento","Condição das placas (selo da placa traseira)","CBM"],
- ["4. Condições do veículo / equipamento","Condição do santo antônio externo","C"],
- ["4. Condições do veículo / equipamento","Funcionamento do tacógrafo com certificado de aferição","B"],
- ["4. Condições do veículo / equipamento","Maçaneta das portas (interno e externo)","RCBM"],
- ["4. Condições do veículo / equipamento","Chave de roda, macaco hidráulico","RCBM"],
- ["4. Condições do veículo / equipamento","Possuir dispositivo para manter o torqueamento dos parafusos das rodas","RCBM"],
- ["4. Condições do veículo / equipamento","Funcionamento do freio estacionário","CBM"],
- ["4. Condições do veículo / equipamento","Portátil em caso de emergência?","M"],
- ["4. Condições do veículo / equipamento","Condição da lanterna e setas","M"],
- ["4. Condições do veículo / equipamento","Limpador de para-brisa e esguicho","M"],
- ["4. Condições do veículo / equipamento","Funcionamento da luz de freio","M"],
- ["4. Condições do veículo / equipamento","Condição do para-brisa","M"],
- ["4. Condições do veículo / equipamento","Proteção térmica da descarga","R"],
- ["5. Itens de segurança e operação","CAS","RCB"],
- ["5. Itens de segurança e operação","Rádio de comunicação fixo","RCB"],
- ["5. Itens de segurança e operação","Sirene de ré","RCB"],
- ["5. Itens de segurança e operação","Tração 4x4 - high and low","RCB"],
- ["5. Itens de segurança e operação","Veículo / equipamento limpo e organizado","B"],
- ["5. Itens de segurança e operação","Identificação da capacidade de carga","RCB"],
- ["5. Itens de segurança e operação","Condições das adesivações padrão Anglo","RCB"],
- ["5. Itens de segurança e operação","Extintor de princípio contra incêndio em suporte fixado à estrutura do veículo / equipamento e dimensionado","RCB"],
- ["5. Itens de segurança e operação","Calço para pneus conforme premissas do procedimento (com alça para manuseio) - 02 unidades","CBM"],
- ["5. Itens de segurança e operação","Adesivação ARS (EMS) e estilo \"Velocidade Controlada\"","M"],
- ["5. Itens de segurança e operação","Inclinômetro","B"],
- ["5. Itens de segurança e operação","Possui pontos de apoio para as mãos ao subir e descer do equipamento e carroceria?","MB"],
- ["5. Itens de segurança e operação","Chave geral para desenergização do sistema elétrico","B"],
- ["5. Itens de segurança e operação","Sistema de alarme de freio de estacionamento ativo (deverá soar caso o freio de estacionamento não seja acionado)","MB"],
- ["5. Itens de segurança e operação","Giroled de 54 LEDs SMD ou 128 LEDs comuns na cor verde","BR"],
- ["5. Itens de segurança e operação","Condição das correntes e sistema de elevação e abertura da tampa da báscula","B"],
- ["5. Itens de segurança e operação","Inibidor de deslocamento com báscula alta","B"],
- ["5. Itens de segurança e operação","As partes rotativas estão protegidas?","M"],
- ["5. Itens de segurança e operação","Condição da lataria","M"],
- ["5. Itens de segurança e operação","Condições dos pneus (TWI, desgaste do pneu, modelo remolde/recauchutado)","M"],
- ["5. Itens de segurança e operação","Possui kit de atendimento ambiental?","M"],
- ["5. Itens de segurança e operação","Possui kit de primeiros socorros conforme categoria?","M"],
- ["5. Itens de segurança e operação","Verificar existência de material solto dentro da cabine","MR"],
- ["1. Requisitos por categoria","Sirene de ré","H"],
- ["2. Condutor","Carteira Nacional de Habilitação compatível com a categoria, válida; se motorista/operador profissional, possuir observação EAR - Exerce Atividade Remunerada.","H"],
- ["4. Mecânica","Motor de arranque / bateria.","H"],
- ["4. Mecânica","Vazamento de combustível / óleo hidráulico.","H"],
- ["4. Mecânica","Proteção térmica da descarga.","H"],
- ["5. Parte elétrica / câmeras","ADAS.","H"],
- ["5. Parte elétrica / câmeras","Chave geral para desenergização do sistema elétrico com dispositivo de bloqueio.","H"],
- ["5. Parte elétrica / câmeras","Condição do para-brisa, limpador de para-brisa e esguicho.","H"],
- ["5. Parte elétrica / câmeras","Farol (isento de danos).","H"],
- ["5. Parte elétrica / câmeras","Funcionamento da buzina.","H"],
- ["5. Parte elétrica / câmeras","Giroled cor verde de 54 LEDs SMD ou 128 LEDs comuns.","H"],
- ["5. Parte elétrica / câmeras","Luzes indicativas do painel.","H"],
- ["5. Parte elétrica / câmeras","Marcador de consumo de combustível funcionando.","H"],
- ["5. Parte elétrica / câmeras","Sistema anticolisão (câmera de ré).","H"],
- ["5. Parte elétrica / câmeras","Alarme sonoro de ré (som branco para acesso à mina).","H"],
- ["6. Verificação do veículo / equipamento","Abertura das janelas.","H"],
- ["6. Verificação do veículo / equipamento","Adesivação padrão Anglo American para EMS / veículos.","H"],
- ["6. Verificação do veículo / equipamento","Ar-condicionado (quente e frio).","H"],
- ["6. Verificação do veículo / equipamento","As esteiras e roletes estão em condições adequadas de uso?","H"],
- ["6. Verificação do veículo / equipamento","Bancos (regulagem, fixos e em boas condições).","H"],
- ["6. Verificação do veículo / equipamento","Cinto de segurança (tipo 03 pontos). Abdominal apenas para EMS, obedecendo aos critérios do fabricante.","H"],
- ["6. Verificação do veículo / equipamento","Espelhos retrovisores (interno e externo).","H"],
- ["6. Verificação do veículo / equipamento","Estado de conservação e apresentação visual do equipamento (estrutura e/ou lataria).","H"],
- ["6. Verificação do veículo / equipamento","Extintor de princípio contra incêndio em suporte fixado à estrutura do veículo / equipamento e dimensionado adequadamente.","H"],
- ["6. Verificação do veículo / equipamento","Faixa refletiva padrão DENATRAN no entorno do equipamento / carroceria e/ou implemento.","H"],
- ["6. Verificação do veículo / equipamento","Funcionamento da maçaneta das portas (interno e externo) e tranca da cabine.","H"],
- ["6. Verificação do veículo / equipamento","Funcionamento da trava de segurança na lateral do assento.","H"],
- ["6. Verificação do veículo / equipamento","Inexistência de material solto dentro da cabine.","H"],
- ["6. Verificação do veículo / equipamento","Disponibilidade do manual do fabricante em língua pátria com identificação da TAG","H"],
- ["6. Verificação do veículo / equipamento","Pontos de apoio para as mãos ao subir e descer do equipamento, devidamente sinalizados (pintura/adesivo).","H"],
- ["6. Verificação do veículo / equipamento","Proteção contra risco de queda de diferença de nível.","H"],
- ["3. Condutor","Carteira de risco crítico específica para a atividade.","T"],
- ["4. Documentação","Certificado de Registro, licenciamento, DPVAT ano/prazo vigente.","T"],
- ["4. Documentação","Cópia do seguro a terceiros.","T"],
- ["5. Mecânica","Motor de arranque / bateria.","T"],
- ["5. Mecânica","Vazamento de combustível / óleo hidráulico.","T"],
- ["7. Verificação do veículo / equipamento","02 unidades de calço para pneus com alça, conforme premissas do procedimento / orientações do fabricante.","T"],
- ["7. Verificação do veículo / equipamento","03 unidades de triângulo, cone e/ou marcadores luminosos.","T"],
- ["7. Verificação do veículo / equipamento","Abertura das janelas.","T"],
- ["7. Verificação do veículo / equipamento","Adesivação padrão Anglo American para EMS / veículos.","T"],
- ["7. Verificação do veículo / equipamento","Ar-condicionado (quente e frio).","T"],
- ["7. Verificação do veículo / equipamento","As laterais da carroceria estão com trava em seus ganchos, de forma que impeça que caiam ao abrir?","T"],
- ["7. Verificação do veículo / equipamento","Bancos (regulagem, fixos e em boas condições).","T"],
- ["7. Verificação do veículo / equipamento","Chave de roda e macaco hidráulico. Para transportes internos no site e com estrutura de manutenção, pode ser requerida a isenção do estepe, chave de roda e macaco.","T"],
- ["7. Verificação do veículo / equipamento","Cinto de segurança (tipo 03 pontos). Abdominal apenas para EMS, obedecendo aos critérios do fabricante.","T"],
- ["7. Verificação do veículo / equipamento","Condições da escada / estribo de acesso à cabine.","T"],
- ["7. Verificação do veículo / equipamento","Condições da escada / estribo de acesso ao microonibus","O"],
- ["7. Verificação do veículo / equipamento","Condições da escada / estribo de acesso a cabine","V"],
- ["7. Verificação do veículo / equipamento","Condições dos pneus e estepe (TWI, desgaste do pneu, certificação do Inmetro de recauchutado estampada no pneu). Os pneus devem ser do mesmo tipo e tamanho. Para transportes internos no site e com estrutura de manutenção, pode ser requerida a isenção do estepe.","T"],
- ["7. Verificação do veículo / equipamento","Espelhos retrovisores (interno e externo).","T"],
- ["7. Verificação do veículo / equipamento","Extintor de princípio contra incêndio em suporte fixado à estrutura do veículo / equipamento e dimensionado adequadamente.","T"],
- ["7. Verificação do veículo / equipamento","Faixa refletiva padrão DENATRAN no entorno do equipamento / carroceria e/ou implemento.","T"],
- ["7. Verificação do veículo / equipamento","Funcionamento da maçaneta das portas (interno e externo) e tranca da cabine.","T"],
- ["7. Verificação do veículo / equipamento","Inexistência de material solto dentro da cabine.","T"],
- ["7. Verificação do veículo / equipamento","Inexistência de trinca na estrutura do chassi.","T"],
- ["7. Verificação do veículo / equipamento","Kit de primeiros socorros conforme categoria.","T"],
- ["7. Verificação do veículo / equipamento","Manual do fabricante em língua pátria com identificação do chassi / placa / TAG.","T"],
- ["7. Verificação do veículo / equipamento","Possui dispositivo / marcador para manter o torqueamento dos parafusos das rodas ou sinalizador de torque (apenas EMS).","T"],
- ["7. Verificação do veículo / equipamento","Sistemas de fixação como grampos (isentos de solda e da largura do chassi) e coxins fixados de forma adequada.","T"],
- ["7. Verificação do veículo / equipamento","Tela de proteção (vão máximo de 3 x 3 cm) para cargas entre carroceria e cabine em toda a área do vidro, quando aplicável.","T"],
- ["8. Parte elétrica / câmeras","ADAS.","T"],
- ["8. Parte elétrica / câmeras","Chave geral para desenergização do sistema elétrico com dispositivo de bloqueio.","T"],
- ["8. Parte elétrica / câmeras","Condição das placas e selo, quando aplicável.","T"],
- ["8. Parte elétrica / câmeras","Condição do para-brisa, limpador de para-brisa e esguicho.","T"],
- ["8. Parte elétrica / câmeras","Farol baixo e alto, farolete (isentos de danos).","T"],
- ["8. Parte elétrica / câmeras","Funcionamento da buzina.","T"],
- ["8. Parte elétrica / câmeras","Funcionamento do tacógrafo com certificado de aferição e lacre (digitais).","T"],
- ["8. Parte elétrica / câmeras","Giroled cor verde de 54 LEDs SMD ou 128 LEDs comuns.","T"],
- ["8. Parte elétrica / câmeras","Lanternas traseiras - farol / freio (isentas de danos).","T"],
- ["8. Parte elétrica / câmeras","Luz de placa.","T"],
- ["8. Parte elétrica / câmeras","Luz de ré e alarme sonoro.","T"],
- ["8. Parte elétrica / câmeras","Marcador de consumo de combustível funcionando.","T"],
- ["8. Parte elétrica / câmeras","Pisca-alerta.","T"],
- ["8. Parte elétrica / câmeras","Setas dianteira e traseira (isentas de danos).","T"],
- ["8. Parte elétrica / câmeras","Sistema anticolisão (ex.: sensor de aproximação, câmera de ré).","T"],
- ["8. Parte elétrica / câmeras","Sistema de alarme de freio de estacionamento ativo. Deverá soar caso o freio de estacionamento não seja acionado.","T"]
+var SEC=[
+ ["1. Documentos e itens de segurança",[
+  "Documentos do veículo disponíveis e dentro da validade, quando aplicável (CRLV, cronotacógrafo).",
+  "Pneus em boas condições, sem cortes, bolhas ou desgaste excessivo.",
+  "Estepe disponível e em condições de uso.",
+  "Macaco e chave de roda disponíveis + triângulo ou cone de sinalização.",
+  "Cintos de segurança presentes e funcionando.",
+  "Sensor de ré ou câmera de ré.",
+  "Sirene de ré.",
+  "Luzes de alertas no painel."
+ ]],
+ ["2. Parte externa e vidros",[
+  "Lataria, portas e teto sem danos não registrados.",
+  "Para-choques dianteiro e traseiro em boas condições.",
+  "Para-brisa e demais vidros sem trincas que prejudiquem a segurança.",
+  "Retrovisores firmes, inteiros e com boa visibilidade.",
+  "Faróis, lanternas, luzes de freio e setas funcionando.",
+  "Placas legíveis e bem fixadas.",
+  "Limpadores e esguicho do para-brisa funcionando.",
+  "Adesivos de segurança padrão SENATRAN."
+ ]],
+ ["3. Interior e funcionamento",[
+  "Bancos, portas e travas em boas condições.",
+  "Buzina funcionando.",
+  "Freio de serviço e freio de estacionamento funcionando.",
+  "Direção sem falhas aparentes ou dificuldade anormal.",
+  "Ar-condicionado funcionando, quando equipado.",
+  "Vidros, travas e ajustes dos retrovisores funcionando."
+ ]]
 ];
-var ITENS_EXCLUSIVOS_CAMINHAO=[
- "As laterais da carroceria estão com trava em seus ganchos, de forma que impeça que caiam ao abrir?",
- "Condições da escada / estribo de acesso à cabine."
-];
-ITENS_CHECKLIST.forEach(function(item){
- if(item[2].indexOf("T")===-1||ITENS_EXCLUSIVOS_CAMINHAO.indexOf(item[1])!==-1)return;
- item[2]+="OV";
-});
-var CHECKLISTS={};
-var secoesChecklist={};
-var fotosPorTipo={},descricoesPorTipo={};
-Object.keys(TIPOS_VEICULO).forEach(function(codigo){
- var tipo=TIPOS_VEICULO[codigo];
- CHECKLISTS[tipo]=[];
- secoesChecklist[tipo]={};
-});
-ITENS_CHECKLIST.forEach(function(item){
- Object.keys(TIPOS_VEICULO).forEach(function(codigo){
-  if(item[2].indexOf(codigo)===-1)return;
-  var tipo=TIPOS_VEICULO[codigo],secao=secoesChecklist[tipo][item[0]];
-  if(!secao){
-   secao=[item[0],[]];
-   secoesChecklist[tipo][item[0]]=secao;
-   CHECKLISTS[tipo].push(secao);
-  }
-  secao[1].push(item[1]);
- });
-});
-Object.keys(CHECKLISTS).forEach(function(tipo){
- fotosPorTipo[tipo]={};
- descricoesPorTipo[tipo]={};
-});
 
+
+/* Cole aqui a URL /exec do Apps Script publicado em google-drive/Codigo.gs */
+var DRIVE={scriptUrl:"https://script.google.com/macros/s/AKfycbxChqx3_a6-aSXXYBiYgptGUqBVZ5TLmFWxKjI8H2XHJC6_hu7xbXYgy4RUCEYwIIxVVw/exec"};
 var $=function(i){return document.getElementById(i)};
 var fotos={};
 var fotosVeiculo={dianteira:null, traseira:null, lateral_esq:null, lateral_dir:null};
-var fotoPainel=null;
-var arquivoPDFPronto=null,envioDrivePDF=null,versaoDadosChecklist=0;
-var TXT_ENVIAR="📄 Compartilhar PDF pelo WhatsApp";
-var TXT_COMPARTILHAR_PRONTO="📲 Toque para enviar PDF pelo WhatsApp";
-function registrarAlteracaoChecklist(){
- if(arquivoPDFPronto){
-  var m=$("msg"); if(m) m.style.display="none";
-  var botao=$("btnEnviar");
-  if(botao){botao.style.display="";if(!botao.disabled)botao.textContent=TXT_ENVIAR;}
- }
- versaoDadosChecklist++;
- arquivoPDFPronto=null;
- envioDrivePDF=null;
-}
-var CHAVE_RESPOSTAS="checklist-veicular-anglo-respostas-v3";
-var CHAVE_TIPO_VEICULO="checklist-veicular-anglo-tipo-veiculo";
+var CHAVE_RESPOSTAS="checklist-veicular-frotas-respostas";
 var avisoFalhaPersistencia=false;
 var n=0,html="";
 
-var tipoVeiculo=$("tipoVeiculo").value;
-try{
- var tipoSalvo=localStorage.getItem(CHAVE_TIPO_VEICULO);
- if(CHECKLISTS[tipoSalvo])tipoVeiculo=tipoSalvo;
-}catch(err){informarFalhaPersistencia(err)}
-$("tipoVeiculo").value=tipoVeiculo;
-atualizarRotuloMedicao();
-var SEC=CHECKLISTS[tipoVeiculo];
-function chaveRespostas(tipo){
- var veiculo=tipo||tipoVeiculo;
- var chave=CHAVE_RESPOSTAS+(veiculo==="CAMINHONETE"?"":"-"+veiculo.toLowerCase());
- return veiculo==="ESCAVADEIRA HIDRÁULICA"?chave+"-itens-v2":chave;
-}
-function salvarTipoVeiculo(){
- try{localStorage.setItem(CHAVE_TIPO_VEICULO,tipoVeiculo)}
- catch(err){informarFalhaPersistencia(err)}
-}
-function montarChecklist(){
- SEC=CHECKLISTS[tipoVeiculo];n=0;html="";
- fotos=fotosPorTipo[tipoVeiculo];
- SEC.forEach(function(s){
-  html+="<h2>"+s[0]+"</h2>";
-  s[1].forEach(function(t){
-   n++;
-   html+='<div class="item" id="it'+n+'" data-n="'+n+'">'+
-   '<div class="t"><span class="n">'+n+'</span><span>'+t+'</span></div>'+
-   '<div class="opts">'+["ok:OK","nc:NC","na:N/A"].map(function(o){var p=o.split(":");return '<label><input type="radio" name="r'+n+'" value="'+p[1]+'"><span class="'+p[0]+'">'+p[1]+'</span></label>'}).join("")+'</div>'+
-   '<div class="prob"><label class="f">Problema encontrado<textarea id="ob'+n+'" placeholder="Descreva o problema"></textarea></label>'+
-   '<div class="item-fotos"><button type="button" class="btn add" data-add="'+n+'">📷 Adicionar foto do problema</button>'+
-   '<input type="file" accept="image/*" capture="environment" multiple hidden id="fi'+n+'">'+
-   '<div class="thumbs" id="th'+n+'"></div></div></div>'+
-   '</div>';
-  });
+SEC.forEach(function(s){
+ html+="<h2>"+s[0]+"</h2>";
+ s[1].forEach(function(t){
+  n++;
+  html+='<div class="item" id="it'+n+'" data-n="'+n+'">'+
+  '<div class="t"><span class="n">'+n+'</span><span>'+t+'</span></div>'+
+  '<div class="opts">'+["ok:OK","nc:NC","na:N/A"].map(function(o){var p=o.split(":");return '<label><input type="radio" name="r'+n+'" value="'+p[1]+'"><span class="'+p[0]+'">'+p[1]+'</span></label>'}).join("")+'</div>'+
+  '<div class="prob"><label class="f">Problema encontrado<textarea id="ob'+n+'" placeholder="Descreva o problema"></textarea></label>'+
+  '<div class="item-fotos"><button type="button" class="btn add" data-add="'+n+'">📷 Adicionar foto do problema</button>'+
+  '<input type="file" accept="image/*" capture="environment" multiple hidden id="fi'+n+'">'+
+  '<div class="thumbs" id="th'+n+'"></div></div></div>'+
+  '</div>';
  });
- $("lista").innerHTML=html;
- for(var i=1;i<=n;i++){
-  $("ob"+i).value=descricoesPorTipo[tipoVeiculo][i]||"";
-  desenha(i);
- }
- restaurarRespostas();
-}
-montarChecklist();
+});
+$("lista").innerHTML=html;
 
 function informarFalhaPersistencia(err){
  console.error("Não foi possível salvar ou restaurar as marcações do checklist.",err);
@@ -452,28 +225,12 @@ function salvarRespostas(){
   var marcada=$("it"+i).querySelector("input[type=radio]:checked");
   if(marcada) respostas[i]=marcada.value;
  }
- try{localStorage.setItem(chaveRespostas(),JSON.stringify(respostas))}
+ try{localStorage.setItem(CHAVE_RESPOSTAS,JSON.stringify(respostas))}
  catch(err){informarFalhaPersistencia(err)}
 }
 function restaurarRespostas(){
  try{
-  var chave=chaveRespostas(),salvas=localStorage.getItem(chave),respostas;
-  if(salvas===null&&tipoVeiculo==="ESCAVADEIRA HIDRÁULICA"){
-   var antigas=JSON.parse(localStorage.getItem(CHAVE_RESPOSTAS+"-"+tipoVeiculo.toLowerCase())||"{}");
-   respostas={};var itemNovo=0,itemAntigo=0;
-   SEC.forEach(function(sec){
-    sec[1].forEach(function(descricao){
-     itemNovo++;
-     if(descricao==="Disponibilidade do manual do fabricante em língua pátria com identificação da TAG")itemAntigo++;
-     itemAntigo++;
-     var valorAntigo=antigas[itemAntigo];
-     if(valorAntigo==="OK"||valorAntigo==="NC"||valorAntigo==="N/A")respostas[itemNovo]=valorAntigo;
-    });
-   });
-   localStorage.setItem(chave,JSON.stringify(respostas));
-  }else{
-   respostas=JSON.parse(salvas||"{}");
-  }
+  var respostas=JSON.parse(localStorage.getItem(CHAVE_RESPOSTAS)||"{}");
   if(!respostas||typeof respostas!=="object") throw new Error("Formato de respostas salvo inválido.");
   for(var i=1;i<=n;i++){
    var valor=respostas[i];
@@ -483,23 +240,18 @@ function restaurarRespostas(){
   }
  }catch(err){informarFalhaPersistencia(err)}
 }
-function limparTodasRespostasSalvas(){
- Object.keys(CHECKLISTS).forEach(function(tipo){
-  try{localStorage.removeItem(chaveRespostas(tipo))}
-  catch(err){informarFalhaPersistencia(err)}
- });
- try{localStorage.removeItem(CHAVE_RESPOSTAS+"-escavadeira hidráulica")}
+function limparRespostasSalvas(){
+ try{localStorage.removeItem(CHAVE_RESPOSTAS)}
  catch(err){informarFalhaPersistencia(err)}
 }
 
-/* ====== FOTOS DO VEÍCULO ====== */
+/* ====== FOTOS OBRIGATÓRIAS DO VEÍCULO ====== */
 var SLOTS_VEICULO=[
  {key:"dianteira", label:"Dianteira"},
  {key:"traseira", label:"Traseira"},
  {key:"lateral_esq", label:"Lateral esquerda"},
  {key:"lateral_dir", label:"Lateral direita"}
 ];
-var FOTOS_VEICULO_OBRIGATORIAS=false;
 (function(){
  var g=$("fotosVeiculoGrid");var h="";
  SLOTS_VEICULO.forEach(function(s){
@@ -527,41 +279,19 @@ function desenhaFotosVeiculo(){
   }
  });
  var todas=SLOTS_VEICULO.every(function(s){return !!fotosVeiculo[s.key]});
- $("avisoFotosVeiculo").classList.toggle("show",FOTOS_VEICULO_OBRIGATORIAS&&!todas);
- $("cardFotosVeiculo").classList.toggle("miss",FOTOS_VEICULO_OBRIGATORIAS&&!todas);
+ $("avisoFotosVeiculo").classList.toggle("show",!todas);
+ $("cardFotosVeiculo").classList.toggle("miss",!todas);
  return todas;
 }
-function desenhaFotoPainel(){
- $("fotoPainelPreview").innerHTML=fotoPainel?
-  '<div class="thumb"><img src="'+fotoPainel+'" alt="Foto do painel do veículo"><button type="button" data-rm-painel aria-label="Remover foto do painel">×</button></div>':
-  "";
-}
 
-document.addEventListener("input",registrarAlteracaoChecklist);
 document.addEventListener("change",function(e){
  registrarAlteracaoChecklist();
  var t=e.target;
- if(t.id==="tipoVeiculo"){
-  if(t.value===tipoVeiculo)return;
-  for(var i=1;i<=n;i++) descricoesPorTipo[tipoVeiculo][i]=$("ob"+i).value;
-  salvarRespostas();
-  tipoVeiculo=t.value;
-  atualizarRotuloMedicao();
-  salvarTipoVeiculo();
-  montarChecklist();
-  return;
- }
  if(t.type==="radio"){
   var it=t.closest(".item");
   if(it){it.classList.toggle("isnc",t.value==="NC");it.classList.remove("miss");salvarRespostas()}
  }
  if(t.type==="file"&&t.files.length){
-  if(t.id==="fotoPainelInput"){
-   var fotoSelecionada=t.files[0],quandoPainel=dataHoraAgora();
-   t.value="";
-   pegaGPS().then(function(gps){comprime(fotoSelecionada,function(url){registrarAlteracaoChecklist();fotoPainel=url;desenhaFotoPainel()},gps,quandoPainel)});
-   return;
-  }
   if(t.id.indexOf("fi_")===0){
    var key=t.id.slice(3);
    var arq=t.files[0],quando=dataHoraAgora();
@@ -570,17 +300,13 @@ document.addEventListener("change",function(e){
    return;
   }
   var k=t.id.slice(2),arquivos=Array.prototype.slice.call(t.files),quando=dataHoraAgora();
-  var tipoFoto=tipoVeiculo,fotosDestino=fotos;
   t.value="";
   pegaGPS().then(function(gps){
-   arquivos.forEach(function(f){comprime(f,function(u){registrarAlteracaoChecklist();(fotosDestino[k]=fotosDestino[k]||[]).push(u);if(tipoVeiculo===tipoFoto)desenha(k)},gps,quando)});
+   arquivos.forEach(function(f){comprime(f,function(u){registrarAlteracaoChecklist();(fotos[k]=fotos[k]||[]).push(u);desenha(k)},gps,quando)});
   });
  }
 });
 document.addEventListener("click",function(e){
- var painel=e.target.getAttribute&&e.target.getAttribute("data-rm-painel");
- if(painel!==null){registrarAlteracaoChecklist();fotoPainel=null;desenhaFotoPainel();return}
- if(e.target.id==="btnFotoPainel"){$("fotoPainelInput").click();return}
  var av=e.target.getAttribute&&e.target.getAttribute("data-add-veic");
  if(av){pegaGPS();$("fi_"+av).click();return}
  var rv=e.target.getAttribute&&e.target.getAttribute("data-rm-veic");
@@ -633,6 +359,7 @@ function desenha(k){
 
 /* datas */
 var hoje=new Date();hoje=new Date(hoje.getTime()-hoje.getTimezoneOffset()*60000).toISOString().slice(0,10);
+$("dataret").value=hoje;
 $("dataass").value=hoje;
 
 /* assinatura */
@@ -644,31 +371,38 @@ function ajusta(){
 }
 ajusta();window.addEventListener("resize",function(){if(!assinou)ajusta()});
 function pos(e){var r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-cv.addEventListener("pointerdown",function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);registrarAlteracaoChecklist();desenhando=true;var p=pos(e);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]+.1);cx.stroke();assinou=true});
+cv.addEventListener("pointerdown",function(e){registrarAlteracaoChecklist();e.preventDefault();cv.setPointerCapture(e.pointerId);desenhando=true;var p=pos(e);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(p[0]+.1,p[1]+.1);cx.stroke();assinou=true});
 cv.addEventListener("pointermove",function(e){if(!desenhando)return;e.preventDefault();var p=pos(e);cx.lineTo(p[0],p[1]);cx.stroke()});
-["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){desenhando=false})});
+["pointerup","pointercancel","pointerleave"].forEach(function(ev){cv.addEventListener(ev,function(){desenhando=false})});
 $("limpa").onclick=function(){registrarAlteracaoChecklist();assinou=false;ajusta()};
 
 /* ============ VALIDAÇÃO ============ */
 function validar(){
- var primeiro=null;
+ var erros=[],primeiro=null;
 
  var fotosOk=SLOTS_VEICULO.every(function(s){return !!fotosVeiculo[s.key]});
- if(FOTOS_VEICULO_OBRIGATORIAS&&!fotosOk){
+ if(!fotosOk){
   $("avisoFotosVeiculo").classList.add("show");
   $("cardFotosVeiculo").classList.add("miss");
   primeiro=primeiro||$("cardFotosVeiculo");
  }
 
+ for(var i=1;i<=n;i++){
+  var it=$("it"+i),ok=it.querySelector("input:checked");
+  if(!ok){it.classList.add("miss");erros.push("item "+i);primeiro=primeiro||it}
+ }
+
  var extra=[];
+ if(!$("tag").value.trim())extra.push("placa");
  if(!$("motorista").value.trim())extra.push("nome do motorista");
  if(!assinou)extra.push("assinatura");
 
  var m=$("msg");
- if(extra.length||(FOTOS_VEICULO_OBRIGATORIAS&&!fotosOk)){
+ if(erros.length||extra.length||!fotosOk){
   var t=[];
-  if(FOTOS_VEICULO_OBRIGATORIAS&&!fotosOk)t.push("Adicione as 4 fotos do veículo (dianteira, traseira, lateral esquerda e lateral direita).");
-  if(extra.length)t.push("Falta: "+extra.join(" e ")+".");
+  if(!fotosOk)t.push("Adicione as 4 fotos obrigatórias do veículo (dianteira, traseira, lateral esquerda e lateral direita).");
+  if(erros.length)t.push("Marque uma opção em: "+erros.join(", ")+".");
+  if(extra.length)t.push("Falta: "+extra.join(", ")+".");
   m.textContent=t.join(" ");m.style.display="block";
   (primeiro||m).scrollIntoView({behavior:"smooth",block:"center"});
   return false;
@@ -700,12 +434,11 @@ function prepararParaPDF(){
     thead.appendChild(tr);t.appendChild(thead);t.appendChild(elemento("tbody"));
     return t;
   }
-  var titulo=elemento("h1","EMFLORTEC ENGENHARIA | CHECKLIST VEICULAR ANGLO | VERSÃO DO APP v"+VERSAO_APP,"font-size:18px;text-align:center;margin:0 0 10px;color:#1f6b4a;");
-  stage.appendChild(titulo);
+  stage.appendChild(elemento("h1","EMFLORTEC ENGENHARIA | CHECKLIST VEICULAR | "+$("versaoApp").textContent.trim(),"font-size:18px;text-align:center;margin:0 0 10px;color:#1f6b4a;"));
   var dados=tabela(["Identificação","Dados","Identificação","Dados","Identificação","Dados"]);
   [
-    ["Tipo de veículo",tipoVeiculo,"TAG", $("tag").value.trim()||"-","Data",$("dataass").value||"-"],
-    ["Motorista",$("motorista").value.trim()||"-",rotuloMedicao(),$("km").value||"-","",""]
+    ["Placa / TAG",$("tag").value.trim()||"-","Data",$("dataret").value||"-","Data da assinatura",$("dataass").value||"-"],
+    ["Motorista",$("motorista").value.trim()||"-","Quilometragem",$("km").value||"-","",""]
   ].forEach(function(valores){
     var tr=elemento("tr");
     valores.forEach(function(valor,i){
@@ -714,17 +447,11 @@ function prepararParaPDF(){
     dados.tBodies[0].appendChild(tr);
   });
   stage.appendChild(dados);
-  var fotosVeiculoTexto=SLOTS_VEICULO.filter(function(slot){return !!fotosVeiculo[slot.key]}).map(function(slot){return slot.label}).join(", ")||"Nenhuma";
-  if(fotoPainel)fotosVeiculoTexto+=(fotosVeiculoTexto==="Nenhuma"?"":", ")+"Painel";
-  var resumoFotos=elemento("p","Fotos do veículo: "+fotosVeiculoTexto,"margin:4px 0 10px;color:#333;");
-  stage.appendChild(resumoFotos);
   var observacoes=$("obs").value.trim();
-  if(observacoes){
-    stage.appendChild(elemento("p","Observações gerais: "+observacoes,"margin:6px 0 12px;padding:7px;border:1px solid #c5ccc8;white-space:pre-wrap;"));
-  }
+  if(observacoes)stage.appendChild(elemento("p","Observações gerais: "+observacoes,"margin:6px 0 12px;padding:7px;border:1px solid #c5ccc8;white-space:pre-wrap;"));
+
   var checklist=tabela(["Nº","Item do checklist","Resultado","Observação / problema","Fotos"]);
   checklist.style.cssText+=";font-size:10px;";
-  checklist.querySelectorAll("th").forEach(function(th){th.style.padding="5px";});
   var itemN=0,fotosAnexo=[];
   SEC.forEach(function(sec){
     var secao=elemento("tr"),cel=elemento("th",sec[0],"border:1px solid #9aa79f;background:#dce9e1;color:#174e36;padding:5px;text-align:left;font-size:10px;");
@@ -751,68 +478,35 @@ function prepararParaPDF(){
     if(tr.cells.length===5)tr.cells.forEach(function(td,i){td.style.width=larguras[i];});
   });
   stage.appendChild(checklist);
+
   var assinatura=document.querySelector("#sig");
   if(assinatura&&assinou){
     var areaAssinatura=elemento("div",undefined,"margin-top:10px;display:flex;align-items:flex-end;gap:16px;");
-    var img=document.createElement("img");
-    var pixels=assinatura.getContext("2d").getImageData(0,0,assinatura.width,assinatura.height).data;
-    var left=assinatura.width,top=assinatura.height,right=-1,bottom=-1;
-    for(var y=0;y<assinatura.height;y++){
-      for(var x=0;x<assinatura.width;x++){
-        var pixel=(y*assinatura.width+x)*4;
-        if(pixels[pixel+3]>16&&(pixels[pixel]<245||pixels[pixel+1]<245||pixels[pixel+2]<245)){
-          if(x<left)left=x;
-          if(x>right)right=x;
-          if(y<top)top=y;
-          if(y>bottom)bottom=y;
-        }
-      }
-    }
-    var imagemAssinatura=document.createElement("canvas");
-    if(right>=left&&bottom>=top){
-      var larguraRecorte=right-left+1,alturaRecorte=bottom-top+1,margem=Math.max(12,Math.round(Math.max(larguraRecorte,alturaRecorte)*0.06));
-      imagemAssinatura.width=larguraRecorte+margem*2;
-      imagemAssinatura.height=alturaRecorte+margem*2;
-      var contextoAssinatura=imagemAssinatura.getContext("2d");
-      contextoAssinatura.fillStyle="#fff";
-      contextoAssinatura.fillRect(0,0,imagemAssinatura.width,imagemAssinatura.height);
-      contextoAssinatura.drawImage(assinatura,left,top,larguraRecorte,alturaRecorte,margem,margem,larguraRecorte,alturaRecorte);
-    }else{
-      imagemAssinatura.width=assinatura.width;
-      imagemAssinatura.height=assinatura.height;
-      imagemAssinatura.getContext("2d").drawImage(assinatura,0,0);
-    }
-    img.alt="Assinatura do motorista";img.src=imagemAssinatura.toDataURL("image/png");
-    img.style.cssText="display:block;width:240px;height:65px;object-fit:contain;background:#fff;";
-    areaAssinatura.appendChild(img);
+    var imgAssinatura=document.createElement("img");
+    imgAssinatura.alt="Assinatura do motorista";imgAssinatura.src=assinatura.toDataURL("image/png");
+    imgAssinatura.style.cssText="display:block;width:240px;height:65px;object-fit:contain;background:#fff;";
+    areaAssinatura.appendChild(imgAssinatura);
     areaAssinatura.appendChild(elemento("span","Assinatura do motorista","padding-bottom:4px;"));
     areaAssinatura.appendChild(elemento("span","Documento gerado em "+new Date().toLocaleString("pt-BR"),"margin-left:auto;padding-bottom:4px;color:#555;"));
     stage.appendChild(areaAssinatura);
-  }else{
-    stage.appendChild(elemento("p","Documento gerado em "+new Date().toLocaleString("pt-BR"),"text-align:right;margin-top:10px;color:#555;font-size:10px;"));
   }
   SLOTS_VEICULO.forEach(function(slot){
     if(fotosVeiculo[slot.key])fotosAnexo.push({url:fotosVeiculo[slot.key],legenda:"Foto do veículo — "+slot.label});
   });
-  if(fotoPainel)fotosAnexo.push({url:fotoPainel,legenda:"Foto do painel do veículo"});
   if(fotosAnexo.length){
     var anexo=elemento("section",undefined,"break-before:page;page-break-before:always;margin-top:12px;");
     anexo.className="pdf-photo-appendix";
     anexo.appendChild(elemento("h2","FOTOS DO CHECKLIST","font-size:16px;text-align:center;margin:0 0 12px;color:#1f6b4a;"));
-    var grade=elemento("table",undefined,"width:100%;border-collapse:collapse;table-layout:fixed;");
-    var corpo=elemento("tbody");grade.appendChild(corpo);
-    for(var fotoIndice=0;fotoIndice<fotosAnexo.length;fotoIndice++){
-      var linhaFotos=elemento("tr"),foto=fotosAnexo[fotoIndice];
-      var celulaFoto=elemento("td",undefined,"width:100%;border:1px solid #c5ccc8;padding:8px;vertical-align:top;text-align:center;break-inside:avoid;page-break-inside:avoid;");
-      celulaFoto.appendChild(elemento("p",foto.legenda,"margin:0 0 6px;font-size:11px;font-weight:bold;text-align:left;"));
+    fotosAnexo.forEach(function(foto){
+      var bloco=elemento("div",undefined,"margin:0 auto 18px;max-width:940px;text-align:center;break-inside:avoid;page-break-inside:avoid;");
+      bloco.className="pdf-foto";
+      bloco.appendChild(elemento("p",foto.legenda,"margin:0 0 6px;font-size:11px;font-weight:bold;text-align:left;"));
       var img=document.createElement("img");
       img.alt=foto.legenda;img.src=foto.url;
-      img.style.cssText="display:block;width:auto;height:auto;max-width:100%;max-height:440px;margin:0 auto;";
-      celulaFoto.appendChild(img);
-      linhaFotos.appendChild(celulaFoto);
-      corpo.appendChild(linhaFotos);
-    }
-    anexo.appendChild(grade);
+      img.style.cssText="display:block;margin:0 auto;width:auto;height:auto;";
+      bloco.appendChild(img);
+      anexo.appendChild(bloco);
+    });
     stage.appendChild(anexo);
   }
   document.body.appendChild(stage);
@@ -825,11 +519,23 @@ function aguardarImagens(el){
     return new Promise(function(resolve){var done=function(){resolve();};im.addEventListener("load",done,{once:true});im.addEventListener("error",done,{once:true});setTimeout(done,5000);});
   }));
 }
+function ajustarProporcaoFotos(el){
+  var maxW=940,maxH=640;
+  Array.prototype.forEach.call(el.querySelectorAll(".pdf-foto img"),function(im){
+    var nw=im.naturalWidth,nh=im.naturalHeight;
+    if(!nw||!nh) return;
+    var s=Math.min(maxW/nw,maxH/nh);
+    var w=Math.max(1,Math.round(nw*s)),h=Math.max(1,Math.round(nh*s));
+    im.width=w;im.height=h;
+    im.style.width=w+"px";
+    im.style.height=h+"px";
+  });
+}
 function gerarPDF(){
   if(typeof html2pdf==="undefined") return Promise.reject(new Error("A biblioteca de PDF não carregou. Verifique a internet."));
   var stage=prepararParaPDF();
-  var opt={margin:[7,7,7,7],image:{type:"jpeg",quality:0.92},html2canvas:{scale:1.25,useCORS:true,backgroundColor:"#ffffff",logging:false,allowTaint:false,scrollX:0,scrollY:0,windowWidth:1000},jsPDF:{unit:"mm",format:"a4",orientation:"landscape",compress:true},pagebreak:{mode:["css","legacy"],avoid:["tr"],before:[".pdf-photo-appendix"]}};
-  return aguardarImagens(stage).then(function(){return html2pdf().set(opt).from(stage).toPdf().get("pdf").then(function(pdf){
+  var opt={margin:[7,7,7,7],image:{type:"jpeg",quality:0.92},html2canvas:{scale:1.25,useCORS:true,backgroundColor:"#ffffff",logging:false,allowTaint:false,scrollX:0,scrollY:0,windowWidth:1000},jsPDF:{unit:"mm",format:"a4",orientation:"landscape",compress:true},pagebreak:{mode:["css","legacy"],avoid:["tr",".pdf-foto"],before:[".pdf-photo-appendix"]}};
+  return aguardarImagens(stage).then(function(){ajustarProporcaoFotos(stage);return html2pdf().set(opt).from(stage).toPdf().get("pdf").then(function(pdf){
     if(!pdf || pdf.internal.getNumberOfPages()<1) throw new Error("O PDF não contém páginas.");
     return pdf.output("blob");
   });}).then(function(blob){
@@ -839,149 +545,67 @@ function gerarPDF(){
   }).catch(function(err){if(stage && stage.parentNode) stage.parentNode.removeChild(stage);throw err;});
 }
 
-/* ============ NOMES E COMPARTILHAMENTO ============ */
-function placaLimpa(){return (($('tag').value||"").toUpperCase().replace(/[^A-Z0-9_-]/g,""))||"SEM PLACA";}
+/* ============ BOTÕES ============ */
+function placaLimpa(){return (($('tag').value||"").toUpperCase().replace(/[^A-Z0-9_-]/g,""))||"SEM-PLACA";}
 function dataArquivo(){var v=($('dataass')&&$('dataass').value)||"";var m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return m[3]+"-"+m[2]+"-"+m[1];var d=new Date();return ("0"+d.getDate()).slice(-2)+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+d.getFullYear();}
-function horaArquivo(){var d=new Date();return ("0"+d.getHours()).slice(-2)+"-"+("0"+d.getMinutes()).slice(-2);}
-function nomeBase(){return "CHECKLIST - "+tipoVeiculo+" - "+placaLimpa()+" - "+dataArquivo();}
+function nomeBase(){return "CHECKLIST - "+placaLimpa()+" - "+dataArquivo();}
 function nomeArquivoPDF(){return nomeBase()+".pdf";}
-function mostrarMsg(t){
-  var m=$("msg");m.textContent=t;m.style.display="block";
-  m.scrollIntoView({behavior:"smooth",block:"center"});
+var versaoDadosChecklist=0,envioAtual=null;
+function registrarAlteracaoChecklist(){
+  versaoDadosChecklist++;
+  envioAtual=null;
 }
-function baixarArquivo(arquivo,nome){
-  var conteudo=arquivo.blob||arquivo,url=URL.createObjectURL(conteudo),a=document.createElement("a");
-  a.href=url;a.download=nome||arquivo.name;a.style.display="none";document.body.appendChild(a);a.click();
-  setTimeout(function(){a.remove();URL.revokeObjectURL(url);},15000);
-}
-function podeCompartilhar(arquivos){
-  try{return !!(navigator.share&&(!navigator.canShare||navigator.canShare({files:arquivos})));}
-  catch(e){return false;}
-}
-function criarArquivo(blob,nome,tipo){
-  return typeof File==="undefined"?{blob:blob,name:nome,type:tipo}:new File([blob],nome,{type:tipo});
+function mostrarMsg(texto){
+  var msg=$("msg");msg.textContent=texto;msg.style.display="block";
+  msg.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function compartilharPDFPronto(automatico){
-  if(!arquivoPDFPronto)return;
-  var arquivo=arquivoPDFPronto,versao=versaoDadosChecklist;
-  function baixarComOrientacao(motivo){
-    baixarArquivo(arquivo);
-    mostrarMsg("Não foi possível abrir o compartilhamento"+(motivo?" ("+motivo+")":"")+". O PDF foi baixado; no WhatsApp toque no clipe > Documento e escolha “"+arquivo.name+"”.");
+  var envio=envioAtual;
+  if(!envio)return;
+  var arquivo=envio.arquivo,versao=versaoDadosChecklist;
+  function baixarPDF(){
+    var url=URL.createObjectURL(envio.blob),link=document.createElement("a");
+    link.href=url;link.download=envio.nomePDF;link.style.display="none";document.body.appendChild(link);link.click();
+    setTimeout(function(){link.remove();URL.revokeObjectURL(url);},15000);
+    mostrarMsg("O PDF foi baixado. No WhatsApp, toque no clipe, escolha Documento e selecione “"+envio.nomePDF+"”.");
   }
   function falhaCompartilhamento(err){
-    if(versao!==versaoDadosChecklist){
-      mostrarMsg("Os dados foram alterados durante o compartilhamento. Gere o PDF novamente antes de compartilhar.");
-      return;
-    }
-    if(err&&err.name==="AbortError"){
-      mostrarMsg("Compartilhamento cancelado. Toque no botão novamente para escolher o WhatsApp.");
-      return;
-    }
-    if(automatico&&err&&err.name==="NotAllowedError"){
-      mostrarMsg("PDF pronto. Toque novamente no botão e escolha o WhatsApp para compartilhar.");
-      return;
-    }
-    console.error("Falha ao compartilhar o PDF.",err);
-    baixarComOrientacao((err&&err.name)||"erro");
+    if(versao!==versaoDadosChecklist){mostrarMsg("Os dados foram alterados. Prepare o checklist novamente antes de compartilhar.");return;}
+    if(err&&err.name==="AbortError"){mostrarMsg("Compartilhamento cancelado. Toque novamente no botão para escolher o WhatsApp.");return;}
+    if(automatico&&err&&err.name==="NotAllowedError"){mostrarMsg("PDF pronto. Toque novamente no botão e escolha o WhatsApp para compartilhar.");return;}
+    console.error("Não foi possível abrir o compartilhamento do PDF.",err);
+    baixarPDF();
   }
-  function compartilhamentoConcluido(){
-    if(versao!==versaoDadosChecklist){
-      mostrarMsg("Os dados foram alterados durante o compartilhamento. O checklist foi mantido; gere o PDF novamente antes de compartilhar.");
-      return;
-    }
-    limparFormulario();
-  }
-  if(!podeCompartilhar([arquivo])){
-    baixarComOrientacao("este aparelho não aceita esse arquivo");
+  var podeCompartilhar=false;
+  try{podeCompartilhar=!!(arquivo&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[arquivo]})));}catch(err){}
+  if(!podeCompartilhar){
+    if(automatico)mostrarMsg("PDF pronto. Toque novamente no botão para baixá-lo e enviá-lo como documento no WhatsApp.");
+    else baixarPDF();
     return;
   }
   try{
-    Promise.resolve(navigator.share({files:[arquivo],title:nomeBase(),text:nomeBase()})).then(compartilhamentoConcluido,falhaCompartilhamento);
-  }catch(err){
-    falhaCompartilhamento(err);
-  }
+    Promise.resolve(navigator.share({files:[arquivo],title:envio.titulo,text:envio.titulo})).then(function(){
+      if(versao===versaoDadosChecklist) iniciarNovoChecklist();
+    }).catch(falhaCompartilhamento);
+  }catch(err){falhaCompartilhamento(err);}
 }
-
-/* ============ ENVIO PARA GOOGLE DRIVE (FILA OFFLINE + PARTES) ============ */
 function blobParaBase64(blob){
   return new Promise(function(resolve,reject){
     var leitor=new FileReader();
     leitor.onload=function(){resolve(String(leitor.result).split(",")[1]||"");};
-    leitor.onerror=function(){reject(leitor.error||new Error("Não foi possível ler o PDF."));};
+    leitor.onerror=function(){reject(leitor.error||new Error("Não foi possível ler o arquivo."));};
     leitor.readAsDataURL(blob);
   });
 }
-var TAM_PARTE=1000000;
-function postarDrive(corpo,tentativa){
-  tentativa=tentativa||1;
-  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
-  var timer=setTimeout(function(){if(ctrl)ctrl.abort();},60000);
-  return fetch(GOOGLE_APPS_SCRIPT_URL,{
-    method:"POST",
-    headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify(corpo),
-    signal:ctrl?ctrl.signal:undefined
-  }).then(function(resp){
-    return resp.text().then(function(texto){
-      clearTimeout(timer);
-      var dados=null;
-      try{dados=JSON.parse(texto);}catch(err){}
-      if(!dados)throw new Error("O Google não respondeu como esperado. Verifique a URL do script e reimplante (Qualquer pessoa).");
-      if(!dados.ok){
-        var detalhe=dados.erro||"O Google Drive recusou o arquivo.";
-        if(corpo.acao==="salvar_csv")detalhe="Não foi possível salvar o CSV. Verifique a pasta e reimplante o Apps Script atualizado: "+detalhe;
-        var e=new Error(detalhe);e.definitivo=true;throw e;
-      }
-      return dados;
-    });
-  }).catch(function(err){
-    clearTimeout(timer);
-    if(err&&err.name==="AbortError")err=new Error("Tempo esgotado no envio. Verifique o sinal do celular.");
-    if((err&&err.definitivo)||tentativa>=3)throw err;
-    return new Promise(function(ok){setTimeout(ok,1500*tentativa);}).then(function(){return postarDrive(corpo,tentativa+1);});
-  });
-}
-function enviarArquivoDrive(pasta,arq,aoAvancar){
-  if(arq.destino==="csv"){
-    return postarDrive({acao:"salvar_csv",nomeCsv:arq.nome,csvBase64:arq.dados}).then(function(d){
-      if(d.destino!=="csv")throw new Error("O Apps Script não confirmou o destino do CSV. Reimplante o script atualizado.");
-      aoAvancar(arq.dados.length);
-      return d;
-    });
-  }
-  var total=Math.max(1,Math.ceil(arq.dados.length/TAM_PARTE));
-  var id=String(Date.now())+Math.random().toString(36).slice(2,6),i=0,ultimo=null;
-  function proxima(){
-    if(i>=total)return Promise.resolve(ultimo);
-    var parte=arq.dados.substr(i*TAM_PARTE,TAM_PARTE);
-    return postarDrive({pasta:pasta,nome:arq.nome,mime:arq.mime,id:id,indice:i,total:total,dados:parte}).then(function(d){
-      ultimo=d;i++;aoAvancar(parte.length);return proxima();
-    });
-  }
-  return proxima();
-}
-function listaArquivosDrive(pdfBase64){
-  var lista=[{nome:nomeArquivoPDF(),mime:"application/pdf",dados:pdfBase64}];
-  if(fotoPainel)lista.push({nome:"veiculo-painel.jpg",mime:"image/jpeg",dados:fotoPainel.split(",")[1]||""});
-  SLOTS_VEICULO.forEach(function(slot){
-    if(fotosVeiculo[slot.key])lista.push({nome:"veiculo-"+slot.key+".jpg",mime:"image/jpeg",dados:fotosVeiculo[slot.key].split(",")[1]||""});
-  });
-  for(var i=1;i<=n;i++){
-    (fotos[i]||[]).forEach(function(url,indice){
-      lista.push({nome:"item-"+("00"+i).slice(-2)+"-"+(indice+1)+".jpg",mime:"image/jpeg",dados:url.split(",")[1]||""});
-    });
-  }
-  return lista;
-}
 function gerarCSV(id,pasta){
-  var colunas=["ID checklist","Data","Tipo de veículo","TAG",rotuloMedicao(),"Motorista","Assinado","Observações gerais","Tem fotos","Quantidade de fotos","Fotos do veículo","Pasta do checklist","Seção","Número do item","Item","Resultado","Observação do item","Tem foto do item","Quantidade de fotos do item"];
+  var colunas=["ID checklist","Data","Data da assinatura","Placa / TAG","Quilometragem","Motorista","Assinado","Observações gerais","Tem fotos","Quantidade de fotos","Fotos do veículo","Pasta do checklist","Seção","Número do item","Item","Resultado","Observação do item","Tem foto do item","Quantidade de fotos do item"];
   var fotosVeiculoLista=SLOTS_VEICULO.filter(function(slot){return !!fotosVeiculo[slot.key];}).map(function(slot){return slot.label;});
-  if(fotoPainel)fotosVeiculoLista.push("Painel");
   var totalFotos=fotosVeiculoLista.length;
   for(var i=1;i<=n;i++)totalFotos+=(fotos[i]||[]).length;
-  var data=$('dataass').value;
+  var data=$('dataret').value,assinatura=$('dataass').value;
   if(data)data=data.split('-').reverse().join('/');
-  var comuns=[id,data,tipoVeiculo,$('tag').value.trim(),$('km').value,$('motorista').value.trim(),assinou?"Sim":"Não",$('obs').value.trim(),totalFotos?"Sim":"Não",totalFotos,fotosVeiculoLista.join(", "),pasta];
+  if(assinatura)assinatura=assinatura.split('-').reverse().join('/');
+  var comuns=[id,data,assinatura,$('tag').value.trim(),$('km').value,$('motorista').value.trim(),assinou?"Sim":"Não",$('obs').value.trim(),totalFotos?"Sim":"Não",totalFotos,fotosVeiculoLista.join(", "),pasta];
   var linhas=[colunas],numero=0;
   SEC.forEach(function(sec){
     sec[1].forEach(function(descricao){
@@ -999,56 +623,105 @@ function gerarCSV(id,pasta){
     }).join(";");
   }).join("\r\n")+"\r\n";
 }
-
-var FILA_DB="checklist-anglo-fila-envio",FILA_STORE="pendentes",enviandoFila=false,errosFila={};
-function filaAbrir(){return new Promise(function(res,rej){
-  if(!window.indexedDB){rej(new Error("IndexedDB indisponível neste navegador."));return}
-  var r=indexedDB.open(FILA_DB,1);
-  r.onupgradeneeded=function(){r.result.createObjectStore(FILA_STORE,{keyPath:"id"})};
-  r.onsuccess=function(){res(r.result)};
-  r.onerror=function(){rej(r.error)};
+function listaArquivosDrive(pdfBase64,csvBase64,id,nomePDF){
+  var lista=[{nome:nomePDF||nomeArquivoPDF(),mime:"application/pdf",dados:pdfBase64}];
+  SLOTS_VEICULO.forEach(function(slot){
+    if(fotosVeiculo[slot.key])lista.push({nome:"veiculo-"+slot.key+".jpg",mime:"image/jpeg",dados:fotosVeiculo[slot.key].split(",")[1]||""});
+  });
+  for(var i=1;i<=n;i++){
+    (fotos[i]||[]).forEach(function(url,indice){
+      lista.push({nome:"item-"+("00"+i).slice(-2)+"-"+(indice+1)+".jpg",mime:"image/jpeg",dados:url.split(",")[1]||""});
+    });
+  }
+  lista.push({nome:lista[0].nome.replace(/\.pdf$/i,".csv"),mime:"text/csv",dados:csvBase64,destino:"csv"});
+  return lista;
+}
+var TAM_PARTE=1000000;
+function postarDrive(corpo,tentativa){
+  tentativa=tentativa||1;
+  var ctrl=typeof AbortController!=="undefined"?new AbortController():null;
+  var timer=setTimeout(function(){if(ctrl)ctrl.abort();},60000);
+  return fetch(DRIVE.scriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corpo),signal:ctrl?ctrl.signal:undefined}).then(function(resp){
+    return resp.text().then(function(texto){
+      clearTimeout(timer);
+      var dados=null;
+      try{dados=JSON.parse(texto);}catch(err){}
+      if(!dados)throw new Error("O Google não respondeu como esperado. Confira a URL e a implantação do Apps Script.");
+      if(!resp.ok||!dados.ok){var erro=new Error(dados.erro||"O Google Drive recusou o arquivo.");erro.definitivo=true;throw erro;}
+      return dados;
+    });
+  }).catch(function(err){
+    clearTimeout(timer);
+    if(err&&err.name==="AbortError")err=new Error("Tempo esgotado no envio. Verifique o sinal do celular.");
+    if((err&&err.definitivo)||tentativa>=3)throw err;
+    return new Promise(function(resolve){setTimeout(resolve,1500*tentativa);}).then(function(){return postarDrive(corpo,tentativa+1);});
+  });
+}
+function enviarArquivoDrive(item,arq,arquivoId,aoAvancar){
+  if(arq.destino==="csv"){
+    return postarDrive({acao:"salvar_csv",nomeCsv:arq.nome,csvBase64:arq.dados}).then(function(d){
+      if(d.destino!=="csv")throw new Error("O Apps Script não confirmou o CSV. Reimplante o script atualizado.");
+      aoAvancar(arq.dados.length);
+      return d;
+    });
+  }
+  var total=Math.max(1,Math.ceil(arq.dados.length/TAM_PARTE)),i=0;
+  function proxima(){
+    if(i>=total)return Promise.resolve();
+    var parte=arq.dados.substr(i*TAM_PARTE,TAM_PARTE);
+    return postarDrive({acao:"arquivo",pasta:item.pasta,nome:arq.nome,mime:arq.mime,id:item.id,arquivoId:arquivoId,indice:i,total:total,dados:parte}).then(function(d){
+      if(d.destino!=="arquivo")throw new Error("O Apps Script não confirmou o arquivo. Reimplante o script atualizado.");
+      i++;aoAvancar(parte.length);return proxima();
+    });
+  }
+  return proxima();
+}
+var FILA_DB="checklist-emflortec-fila-envio",FILA_STORE="pendentes",enviandoFila=false,errosFila={};
+function filaAbrir(){return new Promise(function(resolve,reject){
+  if(!window.indexedDB){reject(new Error("IndexedDB indisponível neste navegador."));return;}
+  var req=indexedDB.open(FILA_DB,1);
+  req.onupgradeneeded=function(){req.result.createObjectStore(FILA_STORE,{keyPath:"id"});};
+  req.onsuccess=function(){resolve(req.result);};
+  req.onerror=function(){reject(req.error);};
 });}
-function filaOp(modo,fn){return filaAbrir().then(function(db){return new Promise(function(res,rej){
+function filaOp(modo,fn){return filaAbrir().then(function(db){return new Promise(function(resolve,reject){
   var tx=db.transaction(FILA_STORE,modo),req=fn(tx.objectStore(FILA_STORE));
-  tx.oncomplete=function(){res(req&&req.result);db.close()};
-  tx.onerror=function(){rej(tx.error);db.close()};
-  tx.onabort=function(){rej(tx.error||new Error("Sem espaço para guardar o checklist."));db.close()};
+  tx.oncomplete=function(){resolve(req&&req.result);db.close();};
+  tx.onerror=function(){reject(tx.error);db.close();};
+  tx.onabort=function(){reject(tx.error||new Error("Sem espaço para guardar o checklist."));db.close();};
 });});}
-function filaListar(){return filaOp("readonly",function(s){return s.getAll()}).then(function(l){return (l||[]).sort(function(a,b){return a.criado-b.criado});});}
-function filaSalvar(item){return filaOp("readwrite",function(s){return s.put(item)});}
-function filaRemover(id){return filaOp("readwrite",function(s){return s.delete(id)});}
-function progLer(id){try{return parseInt(localStorage.getItem("anglo-fila-prog-"+id)||"0",10)||0;}catch(e){return 0;}}
-function progGravar(id,k){try{localStorage.setItem("anglo-fila-prog-"+id,String(k));}catch(e){}}
-function progApagar(id){try{localStorage.removeItem("anglo-fila-prog-"+id);}catch(e){}}
-function statusFila(txt,cls){
-  var el=$("filaStatus");if(!el)return;
-  if(!txt){el.style.display="none";document.body.classList.remove("com-fila");return;}
-  el.textContent=txt;el.className="noprint "+(cls||"pend");el.style.display="block";document.body.classList.add("com-fila");
+function filaListar(){return filaOp("readonly",function(s){return s.getAll();}).then(function(lista){return (lista||[]).sort(function(a,b){return a.criado-b.criado;});});}
+function filaSalvar(item){return filaOp("readwrite",function(s){return s.put(item);});}
+function filaRemover(id){return filaOp("readwrite",function(s){return s.delete(id);});}
+function statusFila(texto,classe){
+  var el=$("filaStatus");
+  if(!texto){el.style.display="none";document.body.classList.remove("com-fila");return;}
+  el.textContent=texto;el.className="noprint "+(classe||"pend");el.style.display="block";document.body.classList.add("com-fila");
 }
 function resumoFila(){
-  return filaListar().then(function(l){
-    if(!l.length){statusFila("");return 0;}
-    var plural=l.length>1?" checklists pendentes":" checklist pendente";
+  return filaListar().then(function(lista){
+    if(!lista.length){statusFila("");return 0;}
+    var qtd=lista.length+(lista.length===1?" checklist pendente":" checklists pendentes");
     var erro=Object.keys(errosFila).length?errosFila[Object.keys(errosFila)[0]]:"";
-    if(navigator.onLine===false)statusFila("📴 "+l.length+plural+" — sem internet. Envio automático quando o sinal voltar.","pend");
-    else if(erro)statusFila("⚠️ "+l.length+plural+" — nova tentativa em instantes ("+erro+")","erro");
-    else statusFila("☁️ "+l.length+plural+" — enviando...","pend");
-    return l.length;
-  }).catch(function(){return 0;});
+    if(navigator.onLine===false)statusFila(qtd+" — sem internet. Abra o aplicativo quando a conexão voltar.","pend");
+    else if(erro)statusFila(qtd+" — envio pendente: "+erro,"erro");
+    else statusFila(qtd+" — enviando ao Google Drive...","pend");
+    return lista.length;
+  }).catch(function(err){statusFila("Não foi possível acessar a fila: "+(err.message||"erro desconhecido"),"erro");return 0;});
 }
 function enviarItemFila(item,posicao,total){
-  var k=progLer(item.id),enviado=0,soma=0;
-  item.arquivos.forEach(function(a){soma+=a.dados.length;});
+  var k=item.indice||0,enviado=0,soma=0;
+  item.arquivos.forEach(function(arq,indice){soma+=arq.dados.length;if(indice<k)enviado+=arq.dados.length;});
   function proximo(){
-    if(k>=item.arquivos.length)return postarDrive({acao:"concluir",pasta:item.pasta,pdf:item.pdfNome});
-    return enviarArquivoDrive(item.pasta,item.arquivos[k],function(c){
-      enviado+=c;
-      statusFila("☁️ Enviando "+posicao+" de "+total+" — "+Math.min(99,Math.round(enviado*100/Math.max(1,soma)))+"%","pend");
-    }).then(function(){k++;progGravar(item.id,k);return proximo();});
+    if(k>=item.arquivos.length)return postarDrive({acao:"concluir",pasta:item.pasta}).then(function(d){
+      if(d.destino!=="concluido")throw new Error("O Apps Script não confirmou o envio. Reimplante o script atualizado.");
+    });
+    return enviarArquivoDrive(item,item.arquivos[k],k,function(tamanho){
+      enviado+=tamanho;
+      statusFila("Enviando "+posicao+" de "+total+" — "+Math.min(99,Math.round(enviado*100/Math.max(1,soma)))+"%","pend");
+    }).then(function(){k++;item.indice=k;return filaSalvar(item);}).then(proximo);
   }
-  return proximo().then(function(r){
-    return filaRemover(item.id).then(function(){progApagar(item.id);return r;});
-  });
+  return proximo().then(function(){return filaRemover(item.id);});
 }
 function processarFila(){
   if(enviandoFila)return Promise.resolve();
@@ -1062,128 +735,202 @@ function processarFila(){
       var item=lista[i++];
       return enviarItemFila(item,i,lista.length).then(function(){
         delete errosFila[item.id];
-        ultimoOk="✅ Enviado ao Drive: "+item.pasta;
+        if(envioAtual&&envioAtual.id===item.id)envioAtual.estado="enviado";
+        ultimoOk="Checklist enviado ao Google Drive, incluindo o CSV.";
         return proximo();
       },function(err){
-        console.error("Falha ao enviar da fila.",err);
+        console.error("Falha ao enviar checklist.",err);
         errosFila[item.id]=(err&&err.message)||"erro desconhecido";
         if(err&&err.definitivo)return proximo();
       });
     }
     return proximo();
-  }).catch(function(err){console.error(err);}).then(function(){
+  }).catch(function(err){console.error("Falha na fila de envio.",err);statusFila("Não foi possível acessar a fila de envio.","erro");}).then(function(){
     enviandoFila=false;
-    return resumoFila().then(function(qtd){
-      if(!qtd&&ultimoOk){statusFila(ultimoOk,"ok");setTimeout(resumoFila,8000);}
-    });
+    return resumoFila().then(function(qtd){if(!qtd&&ultimoOk){statusFila(ultimoOk,"ok");setTimeout(resumoFila,8000);}});
   });
 }
-
-function enfileirarPDFDrive(envio){
-  if(!envio||envio.salvo||envio.salvando)return;
-  var aviso=$("erroDrive");
-  if(!GOOGLE_APPS_SCRIPT_URL||GOOGLE_APPS_SCRIPT_URL.indexOf("http")!==0){
-    aviso.dataset.envio=envio.item.id;
-    aviso.textContent="Não foi possível enviar ao Drive: configure a URL do Google Apps Script.";
-    aviso.style.display="block";
-    return;
-  }
-  envio.salvando=true;
-  Promise.all([blobParaBase64(envio.blob),blobParaBase64(envio.csvBlob)]).then(function(arquivos64){
-    envio.item.arquivos[0].dados=arquivos64[0];
-    envio.item.arquivos[envio.item.arquivos.length-1].dados=arquivos64[1];
-    return filaSalvar(envio.item);
-  }).then(function(){
-    envio.salvo=true;
-    if(aviso.dataset.envio===envio.item.id){aviso.style.display="none";aviso.textContent="";delete aviso.dataset.envio;}
-    return resumoFila().then(processarFila);
-  }).catch(function(err){
-    console.error("Falha ao guardar o checklist na fila.",err);
-    aviso.dataset.envio=envio.item.id;
-    aviso.textContent="Não foi possível guardar o checklist para o Drive: "+((err&&err.message)||"erro desconhecido")+". Toque novamente no botão para tentar outra vez.";
-    aviso.style.display="block";
-  }).finally(function(){envio.salvando=false;});
-}
-
-function limparFormulario(){
-  registrarAlteracaoChecklist();
-  limparTodasRespostasSalvas();
-  document.querySelectorAll('input[type="text"],input[type="number"],textarea,select').forEach(function(el){el.value="";});
-  $("tipoVeiculo").value=tipoVeiculo;
-  document.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(function(el){el.checked=false;});
-  document.querySelectorAll('.item').forEach(function(el){el.classList.remove('isnc','miss');});
-  Object.keys(CHECKLISTS).forEach(function(tipo){fotosPorTipo[tipo]={};descricoesPorTipo[tipo]={};});
-  fotos=fotosPorTipo[tipoVeiculo];
-  for(var i=1;i<=n;i++)desenha(i);
-  Object.keys(fotosVeiculo).forEach(function(k){fotosVeiculo[k]=null;});
-  fotoPainel=null;desenhaFotoPainel();
-  desenhaFotosVeiculo();
-  $('obs').value='';$('msg').style.display='none';$('cardFotosVeiculo').classList.remove('miss');
-  assinou=false;ajusta();
-  var h=new Date();h=new Date(h.getTime()-h.getTimezoneOffset()*60000).toISOString().slice(0,10);$('dataass').value=h;
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-/* ============ BOTÕES ============ */
-$("btnEnviar").onclick=function(){
-  if(arquivoPDFPronto){
+$("btnDrive").onclick=function(){
+  if(envioAtual){
     $("msg").style.display="none";
-    enfileirarPDFDrive(envioDrivePDF);
     compartilharPDFPronto(false);
+    if(envioAtual.estado!=="enviado")processarFila();
     return;
   }
-  if(!validar()) return;
-  var btn=this;btn.disabled=true;
-  $("msg").style.display="none";
-  var versao=versaoDadosChecklist,pasta=nomeBase()+" - "+horaArquivo(),pdfNome=nomeArquivoPDF();
-  btn.textContent="⏳ Gerando PDF...";
-  gerarPDF().then(function(blob){
-    if(versao!==versaoDadosChecklist) throw new Error("Os dados foram alterados durante a geração. Prepare o PDF novamente.");
-    var id="chk-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
-    var arquivos=listaArquivosDrive("");
-    arquivos.push({nome:"checklist-"+id+".csv",mime:"text/csv;charset=utf-8",dados:"",destino:"csv"});
-    var csvBlob=new Blob([gerarCSV(id,pasta)],{type:"text/csv;charset=utf-8"});
-    arquivoPDFPronto=criarArquivo(blob,pdfNome,"application/pdf");
-    envioDrivePDF={blob:blob,csvBlob:csvBlob,salvo:false,salvando:false,item:{id:id,pasta:pasta,pdfNome:pdfNome,arquivos:arquivos,criado:Date.now()}};
-    btn.textContent=TXT_COMPARTILHAR_PRONTO;
-    enfileirarPDFDrive(envioDrivePDF);
+  if(!validar())return;
+  if(!DRIVE.scriptUrl){mostrarMsg("Configure a URL do Apps Script antes de enviar.");return;}
+  var btn=this;btn.disabled=true;$("btnNovo").disabled=true;$("msg").style.display="none";
+  var versao=versaoDadosChecklist,id="chk-"+Date.now()+"-"+Math.random().toString(36).slice(2,12);
+  var agora=new Date(),hora=("0"+agora.getHours()).slice(-2)+"-"+("0"+agora.getMinutes()).slice(-2);
+  var titulo=nomeBase(),nomePDF=titulo+" - "+("0"+agora.getHours()).slice(-2)+"-"+("0"+agora.getMinutes()).slice(-2)+"-"+("0"+agora.getSeconds()).slice(-2)+".pdf",pasta=titulo+" - "+hora+" - "+id,pdfPronto=null,arquivo=null;
+  btn.textContent="Preparando PDF e CSV...";
+  gerarPDF().then(function(pdf){
+    if(versao!==versaoDadosChecklist)throw new Error("Os dados foram alterados durante a geração. Envie novamente.");
+    pdfPronto=pdf;
+    if(typeof File!=="undefined")arquivo=new File([pdf],nomePDF,{type:"application/pdf"});
+    var csv=new Blob([gerarCSV(id,pasta)],{type:"text/csv;charset=utf-8"});
+    return Promise.all([blobParaBase64(pdf),blobParaBase64(csv)]);
+  }).then(function(arquivos64){
+    if(versao!==versaoDadosChecklist)throw new Error("Os dados foram alterados durante a geração. Envie novamente.");
+    var item={id:id,pasta:pasta,arquivos:listaArquivosDrive(arquivos64[0],arquivos64[1],id,nomePDF),indice:0,criado:Date.now()};
+    return filaSalvar(item);
+  }).then(function(){
+    resumoFila().then(processarFila);
+    if(versao!==versaoDadosChecklist){mostrarMsg("A versão anterior foi colocada na fila do Drive. Os dados foram alterados; prepare o checklist novamente para compartilhá-lo.");return;}
+    envioAtual={id:id,estado:"pendente",blob:pdfPronto,arquivo:arquivo,nomePDF:nomePDF,titulo:titulo};
     compartilharPDFPronto(true);
   }).catch(function(err){
-    console.error(err);
-    mostrarMsg("Não foi possível preparar os arquivos: "+((err&&err.message)||"erro desconhecido"));
-  }).finally(function(){
-    btn.disabled=false;
-    if(!arquivoPDFPronto)btn.textContent=TXT_ENVIAR;
-  });
+    console.error("Falha ao preparar checklist para envio.",err);
+    mostrarMsg("Não foi possível guardar o checklist para envio: "+((err&&err.message)||"erro desconhecido")+". Confira o espaço disponível e tente novamente.");
+  }).finally(function(){btn.disabled=false;$("btnNovo").disabled=false;btn.textContent="Compartilhar checklist pelo WhatsApp";});
 };
-
+function iniciarNovoChecklist(){
+  registrarAlteracaoChecklist();
+  limparRespostasSalvas();
+  clearTimeout(timerSalvar);
+  document.querySelectorAll('input[type="text"],input[type="number"],textarea,select').forEach(function(el){el.value="";});
+  document.querySelectorAll('input[type="radio"],input[type="checkbox"]').forEach(function(el){el.checked=false;});
+  document.querySelectorAll('.item').forEach(function(el){el.classList.remove('isnc','miss');});
+  Object.keys(fotos).forEach(function(k){fotos[k]=[];desenha(k);});
+  Object.keys(fotosVeiculo).forEach(function(k){fotosVeiculo[k]=null;});
+  desenhaFotosVeiculo();
+  var h=new Date();h=new Date(h.getTime()-h.getTimezoneOffset()*60000).toISOString().slice(0,10);$('dataret').value=h;
+  $('obs').value='';$('msg').style.display='none';$('cardFotosVeiculo').classList.remove('miss');
+  assinou=false;ajusta();
+  $('dataass').value=h;
+  window.scrollTo({top:0,behavior:'smooth'});
+  idbDel().catch(function(){});
+}
 $('btnNovo').onclick=function(){
-  if(!confirm("Deseja iniciar um NOVO CHECKLIST? Todos os dados, fotos, marcações e assinatura atuais serão apagados. Exporte os arquivos antes de continuar.")) return;
-  limparFormulario();
+  if(!confirm("Deseja iniciar um NOVO CHECKLIST? Os dados, fotos, marcações e assinatura atuais serão apagados. Os checklists já colocados na fila de envio serão mantidos.")) return;
+  iniciarNovoChecklist();
 };
 
-window.addEventListener("online",function(){processarFila();});
-window.addEventListener("offline",function(){resumoFila();});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)processarFila();});
-setInterval(function(){processarFila();},60000);
-try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
-resumoFila().then(function(){processarFila();});
+
+/* ============ SALVAMENTO AUTOMÁTICO COMPLETO (IndexedDB) ============
+   Guarda campos, marcações, descrições, fotos, assinatura e data.
+   Só é apagado quando o botão "Novo Checklist" é confirmado. */
+var CAMPOS=["tag","dataret","km","motorista","obs","dataass"];
+var restaurado=false,timerSalvar=null;
+function abrirDB(){return new Promise(function(res,rej){
+  if(!window.indexedDB){rej(new Error("IndexedDB indisponível"));return}
+  var r=indexedDB.open("checklist-veicular-frotas",1);
+  r.onupgradeneeded=function(){r.result.createObjectStore("estado")};
+  r.onsuccess=function(){res(r.result)};
+  r.onerror=function(){rej(r.error)};
+});}
+function idbOp(modo,fn){return abrirDB().then(function(db){return new Promise(function(res,rej){
+  var tx=db.transaction("estado",modo),st=tx.objectStore("estado"),req=fn(st);
+  tx.oncomplete=function(){res(req&&req.result);db.close()};
+  tx.onerror=function(){rej(tx.error);db.close()};
+  tx.onabort=function(){rej(tx.error);db.close()};
+});});}
+function idbGet(){return idbOp("readonly",function(s){return s.get("atual")})}
+function idbPut(v){return idbOp("readwrite",function(s){return s.put(v,"atual")})}
+function idbDel(){return idbOp("readwrite",function(s){return s.delete("atual")})}
+
+function coletarEstado(){
+  var e={campos:{},respostas:{},problemas:{},fotos:{},fotosVeiculo:{},assinatura:null},vazio=true;
+  CAMPOS.forEach(function(id){
+    e.campos[id]=$(id).value;
+    if(id!=="dataass"&&id!=="dataret"&&$(id).value.trim()) vazio=false;
+  });
+  for(var i=1;i<=n;i++){
+    var m=$("it"+i).querySelector("input[type=radio]:checked");
+    if(m){e.respostas[i]=m.value;vazio=false}
+    var t=$("ob"+i).value;
+    if(t.trim()){e.problemas[i]=t;vazio=false}
+    if(fotos[i]&&fotos[i].length){e.fotos[i]=fotos[i].slice();vazio=false}
+  }
+  Object.keys(fotosVeiculo).forEach(function(k){
+    if(fotosVeiculo[k]){e.fotosVeiculo[k]=fotosVeiculo[k];vazio=false}
+  });
+  if(assinou){try{e.assinatura=cv.toDataURL("image/png");vazio=false}catch(_){}}
+  e.vazio=vazio;
+  return e;
+}
+function salvarAgora(){
+  if(!restaurado) return Promise.resolve();
+  clearTimeout(timerSalvar);timerSalvar=null;
+  var e=coletarEstado();
+  var op=e.vazio?idbDel():idbPut(e);
+  return op.catch(function(err){informarFalhaPersistencia(err)});
+}
+function agendarSalvar(){
+  if(!restaurado) return;
+  clearTimeout(timerSalvar);
+  timerSalvar=setTimeout(salvarAgora,400);
+}
+function restaurarEstado(){
+  return idbGet().then(function(e){
+    if(!e) return;
+    var c=e.campos||{};
+    CAMPOS.forEach(function(id){
+      if(c[id]!=null&&c[id]!=="") $(id).value=c[id];
+    });
+    for(var i=1;i<=n;i++){
+      var item=$("it"+i),v=e.respostas&&e.respostas[i];
+      if(v){
+        var m=item.querySelector('input[value="'+v+'"]');
+        if(m){m.checked=true;item.classList.toggle("isnc",v==="NC")}
+      }
+      if(e.problemas&&e.problemas[i]) $("ob"+i).value=e.problemas[i];
+    }
+    Object.keys(e.fotos||{}).forEach(function(k){fotos[k]=e.fotos[k];desenha(k)});
+    Object.keys(e.fotosVeiculo||{}).forEach(function(k){fotosVeiculo[k]=e.fotosVeiculo[k]});
+    desenhaFotosVeiculo();
+    if(e.assinatura){
+      return new Promise(function(res){
+        var im=new Image();
+        im.onload=function(){
+          var r=cv.getBoundingClientRect();
+          cx.drawImage(im,0,0,r.width,r.height);
+          assinou=true;res();
+        };
+        im.onerror=function(){res()};
+        im.src=e.assinatura;
+      });
+    }
+  });
+}
+
+/* gatilhos de salvamento */
+var _desenha=desenha;
+desenha=function(k){_desenha(k);agendarSalvar()};
+var _desenhaFV=desenhaFotosVeiculo;
+desenhaFotosVeiculo=function(){var r=_desenhaFV();agendarSalvar();return r};
+document.addEventListener("input",function(){registrarAlteracaoChecklist();agendarSalvar()});
+document.addEventListener("change",agendarSalvar);
+cv.addEventListener("pointerup",agendarSalvar);
+$("limpa").addEventListener("click",agendarSalvar);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")salvarAgora()});
+window.addEventListener("pagehide",salvarAgora);
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
 
 /* Inicializa */
 (function(){
+  for(var i=1;i<=n;i++){
+    desenha(i);
+  }
+  restaurarRespostas();
   desenhaFotosVeiculo();
 })();
+restaurarEstado().catch(function(err){console.warn('Sem estado salvo',err)}).then(function(){restaurado=true;});
+window.addEventListener("online",processarFila);
+window.addEventListener("offline",resumoFila);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)processarFila();});
+setInterval(processarFila,60000);
+resumoFila().then(processarFila);
 
 /* PWA: funcionamento offline e instalação na tela inicial */
 if("serviceWorker" in navigator){
   window.addEventListener("load",function(){
-    var jaControlado=!!navigator.serviceWorker.controller;
-    if(jaControlado){
-      navigator.serviceWorker.addEventListener("controllerchange",function(){window.location.reload()},{once:true});
-    }
     navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(registro){
-      return registro.update();
-    }).catch(function(e){console.warn("SW não registrado/atualizado",e)});
+      registro.update().catch(function(e){console.warn("Não foi possível verificar atualização do app",e)});
+      document.addEventListener("visibilitychange",function(){
+        if(document.visibilityState==="visible")registro.update().catch(function(e){console.warn("Não foi possível verificar atualização do app",e)});
+      });
+    }).catch(function(e){console.warn("SW não registrado",e)});
   });
 }
 </script>
